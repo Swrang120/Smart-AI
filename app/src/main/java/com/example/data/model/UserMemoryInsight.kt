@@ -7,7 +7,11 @@ import androidx.room.PrimaryKey
 data class UserMemoryInsight(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val category: String, // "Life Journey", "Emotional Anchor", "Goal", "Preference"
+    val category: String, // "Personal Goal", "Value", "Life Milestone", "Preference", "Reflection"
     val insightText: String,
-    val recordedAt: Long = System.currentTimeMillis()
+    val recordedAt: Long = System.currentTimeMillis(),
+    val source: String = "user_approved", // "user_stated", "user_approved", "ai_candidate"
+    val confidence: Float = 1.0f,
+    val userApproved: Boolean = true,
+    val updatedAt: Long = System.currentTimeMillis()
 )

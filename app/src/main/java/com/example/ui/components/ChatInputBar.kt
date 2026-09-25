@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ui.theme.AuraAccentAmber
 import com.example.ui.theme.AuraPrimary
-import com.example.ui.theme.AuraPrivacyGreen
 import com.example.ui.theme.AuraSecondary
 import com.example.ui.theme.AuraSubtext
 
@@ -94,176 +93,136 @@ fun ChatInputBar(
             .navigationBarsPadding()
             .imePadding()
     ) {
-        // Quick mood & empathy chips
+        // Quick reflection prompt chips
         val quickChips = listOf(
-            "Feeling anxious & overwhelmed" to "I'm feeling really overwhelmed right now, could you just be here with me?",
-            "Made a mistake today" to "I made a terrible mistake today and I can't stop blaming myself...",
-            "Hinglish me baat karo" to "Aura, mujhse thoda Hinglish me baat karo na, dil bohot bhari lag raha hai.",
-            "Upload Bank Payment" to "I have uploaded my bank payment screenshot for subscription verification.",
-            "Analyze video reel" to "I've been watching this reel repeatedly. Why does it make me feel this way?",
-            "Need gentle guidance" to "I'm at a crossroads and feel lost. Can you guide me step-by-step?"
+            "Feeling overwhelmed" to "I'm feeling really overwhelmed right now, could we unpack this gently?",
+            "Made a mistake today" to "I made a mistake today and I'm struggling with self-blame...",
+            "Need life guidance" to "I'm feeling uncertain about my next decision. How should I think about it?",
+            "Sharing a quiet thought" to "Today felt quiet, but I wanted to reflect on something that happened..."
         )
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                .padding(horizontal = 14.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            for ((label, prompt) in quickChips) {
+            quickChips.forEach { (label, prompt) ->
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .border(1.dp, AuraPrimary.copy(alpha = 0.25f), RoundedCornerShape(16.dp))
-                        .clickable { onQuickPrompt(prompt) }
-                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                        .clickable(enabled = !isAnalyzing) { onQuickPrompt(prompt) }
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
                         text = label,
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
 
-        // Attached media preview banner
+        // Selected Media Attachment Previews
         AnimatedVisibility(
             visible = selectedBitmap != null || !selectedVideoLink.isNullOrBlank() || isPaymentMode,
             enter = fadeIn(),
             exit = fadeOut()
         ) {
-            Box(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 4.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .padding(8.dp)
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    if (selectedBitmap != null) {
+                if (selectedBitmap != null) {
+                    Box(
+                        modifier = Modifier
+                            .size(54.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .border(1.dp, if (isPaymentMode) AuraAccentAmber else AuraPrimary, RoundedCornerShape(10.dp))
+                    ) {
                         Image(
                             bitmap = selectedBitmap.asImageBitmap(),
                             contentDescription = "Selected Photo",
                             contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .size(44.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                            modifier = Modifier.fillMaxWidth()
                         )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = if (isPaymentMode) "Bank Payment Screenshot" else "Photo Attached",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (isPaymentMode) AuraPrivacyGreen else AuraPrimary
-                            )
-                            Text(
-                                text = if (isPaymentMode) "Aura will OCR extract UTR, Amount & Receiver" else "Aura will analyze visual tone & mood",
-                                fontSize = 10.5.sp,
-                                color = AuraSubtext
-                            )
-                        }
-                    } else if (!selectedVideoLink.isNullOrBlank()) {
                         Box(
                             modifier = Modifier
-                                .size(36.dp)
+                                .align(Alignment.TopEnd)
+                                .size(18.dp)
                                 .clip(CircleShape)
-                                .background(AuraSecondary.copy(alpha = 0.2f)),
+                                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f))
+                                .clickable { onClearMedia() },
                             contentAlignment = Alignment.Center
                         ) {
+                            Icon(Icons.Default.Close, contentDescription = "Remove", tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(12.dp))
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                }
+
+                if (!selectedVideoLink.isNullOrBlank()) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .border(1.dp, AuraSecondary.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                            .padding(horizontal = 8.dp, vertical = 6.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.PlayCircleOutline, contentDescription = null, tint = AuraSecondary, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Media link attached", fontSize = 11.5.sp, color = AuraSecondary)
+                            Spacer(modifier = Modifier.width(4.dp))
                             Icon(
-                                Icons.Default.PlayCircleOutline,
-                                contentDescription = null,
-                                tint = AuraSecondary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Video Link Attached",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = AuraSecondary
-                            )
-                            Text(
-                                text = selectedVideoLink,
-                                fontSize = 10.5.sp,
-                                maxLines = 1,
-                                color = AuraSubtext
-                            )
-                        }
-                    } else if (isPaymentMode) {
-                        Box(
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
-                                .background(AuraPrivacyGreen.copy(alpha = 0.2f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ReceiptLong,
-                                contentDescription = null,
-                                tint = AuraPrivacyGreen,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Payment Verification Mode Active",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = AuraPrivacyGreen
-                            )
-                            Text(
-                                text = "Attach payment screenshot or paste UTR number",
-                                fontSize = 10.5.sp,
-                                color = AuraSubtext
+                                Icons.Default.Close,
+                                contentDescription = "Remove",
+                                tint = AuraSubtext,
+                                modifier = Modifier.size(14.dp).clickable { onClearMedia() }
                             )
                         }
                     }
+                    Spacer(modifier = Modifier.width(10.dp))
+                }
 
-                    IconButton(
-                        onClick = onClearMedia,
-                        modifier = Modifier.size(30.dp)
+                if (isPaymentMode) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(AuraAccentAmber.copy(alpha = 0.15f))
+                            .border(1.dp, AuraAccentAmber.copy(alpha = 0.4f), RoundedCornerShape(8.dp))
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
-                        Icon(
-                            Icons.Default.Close,
-                            contentDescription = "Remove attachment",
-                            tint = AuraSubtext,
-                            modifier = Modifier.size(18.dp)
+                        Text(
+                            text = "Payment OCR Mode",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = AuraAccentAmber
                         )
                     }
                 }
             }
         }
 
-        // Input Field & Action Buttons Row
+        // Input field and action buttons
         Row(
-            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 6.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            // Photo Picker Action
+            // Photo picker button
             IconButton(
                 onClick = {
-                    photoPickerLauncher.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                    )
+                    photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 },
-                modifier = Modifier
-                    .size(38.dp)
-                    .testTag("attach_photo_button")
+                enabled = !isAnalyzing,
+                modifier = Modifier.size(38.dp).testTag("attach_photo_button")
             ) {
                 Icon(
                     imageVector = Icons.Default.AddPhotoAlternate,
@@ -273,75 +232,73 @@ fun ChatInputBar(
                 )
             }
 
-            // Bank Payment Screenshot OCR Action
+            // Video link discussion button
             IconButton(
-                onClick = {
-                    paymentPickerLauncher.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                    )
-                },
-                modifier = Modifier
-                    .size(38.dp)
-                    .testTag("attach_payment_button")
+                onClick = onOpenVideoDialog,
+                enabled = !isAnalyzing,
+                modifier = Modifier.size(38.dp).testTag("attach_video_button")
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ReceiptLong,
-                    contentDescription = "Bank Payment Screenshot",
-                    tint = if (isPaymentMode) AuraPrivacyGreen else AuraSubtext,
+                    imageVector = Icons.Default.PlayCircleOutline,
+                    contentDescription = "Attach Media Link",
+                    tint = AuraSecondary,
                     modifier = Modifier.size(22.dp)
                 )
             }
 
-            // Video Link Action
+            // Bank screenshot OCR button
             IconButton(
-                onClick = onOpenVideoDialog,
-                modifier = Modifier
-                    .size(38.dp)
-                    .testTag("attach_video_button")
+                onClick = {
+                    paymentPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                },
+                enabled = !isAnalyzing,
+                modifier = Modifier.size(38.dp).testTag("payment_ocr_button")
             ) {
                 Icon(
-                    imageVector = Icons.Default.PlayCircleOutline,
-                    contentDescription = "Share Video Link",
-                    tint = AuraSecondary,
+                    imageVector = Icons.AutoMirrored.Filled.ReceiptLong,
+                    contentDescription = "Upload Bank Screenshot",
+                    tint = AuraAccentAmber,
                     modifier = Modifier.size(22.dp)
                 )
             }
 
             Spacer(modifier = Modifier.width(4.dp))
 
-            // Text Input
+            // Text input field
             OutlinedTextField(
                 value = inputText,
                 onValueChange = onInputTextChanged,
                 placeholder = {
                     Text(
-                        text = if (isPaymentMode) "Enter or paste UTR / UPI details..." else "Talk to Aura freely...",
-                        fontSize = 14.sp,
+                        text = if (isPaymentMode) "Add a note about this screenshot..." else "Share whatever is on your mind...",
+                        fontSize = 13.5.sp,
                         color = AuraSubtext
                     )
                 },
-                maxLines = 4,
-                shape = RoundedCornerShape(22.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = AuraPrimary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
-                ),
                 modifier = Modifier
                     .weight(1f)
-                    .testTag("chat_input_text_field")
+                    .testTag("chat_input_text_field"),
+                shape = RoundedCornerShape(24.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = AuraPrimary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f),
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                ),
+                maxLines = 4,
+                enabled = !isAnalyzing
             )
 
-            Spacer(modifier = Modifier.width(6.dp))
+            Spacer(modifier = Modifier.width(8.dp))
 
-            // Send Button or Loading Indicator
+            // Send Button with debouncing & analysis state
+            val canSend = (inputText.isNotBlank() || selectedBitmap != null || !selectedVideoLink.isNullOrBlank()) && !isAnalyzing
             Box(
                 modifier = Modifier
                     .size(44.dp)
                     .clip(CircleShape)
-                    .background(if (isAnalyzing) AuraPrimary.copy(alpha = 0.4f) else AuraPrimary)
-                    .clickable(enabled = !isAnalyzing) { onSendMessage() }
+                    .background(if (canSend) AuraPrimary else AuraPrimary.copy(alpha = 0.3f))
+                    .clickable(enabled = canSend) { onSendMessage() }
                     .testTag("send_button"),
                 contentAlignment = Alignment.Center
             ) {
@@ -349,13 +306,13 @@ fun ChatInputBar(
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
                         strokeWidth = 2.dp,
-                        color = MaterialTheme.colorScheme.onPrimary
+                        color = MaterialTheme.colorScheme.surface
                     )
                 } else {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Send,
                         contentDescription = "Send",
-                        tint = MaterialTheme.colorScheme.onPrimary,
+                        tint = MaterialTheme.colorScheme.surface,
                         modifier = Modifier.size(20.dp)
                     )
                 }

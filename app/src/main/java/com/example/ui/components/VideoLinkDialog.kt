@@ -1,7 +1,6 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,14 +13,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,7 +43,7 @@ fun VideoLinkDialog(
     onDismiss: () -> Unit,
     onSubmitLink: (String) -> Unit
 ) {
-    var urlText by remember { mutableStateOf("") }
+    var linkInput by remember { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -53,21 +51,21 @@ fun VideoLinkDialog(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(34.dp)
                         .clip(CircleShape)
-                        .background(AuraSecondary.copy(alpha = 0.2f)),
+                        .background(AuraSecondary.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        Icons.Default.PlayCircle,
+                        imageVector = Icons.Default.PlayCircleOutline,
                         contentDescription = null,
                         tint = AuraSecondary,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Share Video or Reel",
+                    text = "Media Link Discussion",
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -77,43 +75,55 @@ fun VideoLinkDialog(
         text = {
             Column {
                 Text(
-                    text = "Paste a video link, reel, or short clip URL. Aura will analyze the visual cues, audio tone, background, and emotional theme to understand what you are experiencing.",
+                    text = "Paste a link to a video, reel, or clip you've been watching. Share what resonated with you or how it made you feel.",
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = "Note: Aura explores themes and reflections based on the link and your description; Aura does not directly stream video files.",
+                    fontSize = 11.sp,
+                    lineHeight = 15.sp,
                     color = AuraSubtext
                 )
+
                 Spacer(modifier = Modifier.height(14.dp))
+
                 OutlinedTextField(
-                    value = urlText,
-                    onValueChange = { urlText = it },
-                    placeholder = { Text("https://youtube.com/... or reel link", fontSize = 13.sp) },
+                    value = linkInput,
+                    onValueChange = { linkInput = it },
+                    placeholder = { Text("https://...", fontSize = 13.sp) },
                     singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = AuraPrimary,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                    ),
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("video_url_input")
+                        .testTag("video_link_input")
                 )
             }
         },
         confirmButton = {
             Button(
-                onClick = { onSubmitLink(urlText) },
-                enabled = urlText.isNotBlank(),
+                onClick = {
+                    if (linkInput.isNotBlank()) {
+                        onSubmitLink(linkInput.trim())
+                    }
+                },
+                enabled = linkInput.isNotBlank(),
                 colors = ButtonDefaults.buttonColors(containerColor = AuraPrimary),
-                modifier = Modifier.testTag("submit_video_button")
+                modifier = Modifier.testTag("submit_video_link_button")
             ) {
-                Text("Analyze With Aura")
+                Text("Attach for Discussion")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = AuraSubtext)
+                Text("Cancel")
             }
         },
         containerColor = MaterialTheme.colorScheme.surface,
-        modifier = Modifier.testTag("video_dialog")
+        modifier = Modifier.testTag("video_link_dialog")
     )
 }

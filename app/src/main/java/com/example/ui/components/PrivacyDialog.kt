@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -35,6 +34,10 @@ import com.example.ui.theme.AuraPrimary
 import com.example.ui.theme.AuraPrivacyGreen
 import com.example.ui.theme.AuraSubtext
 
+/**
+ * Honest, technically accurate privacy disclosure.
+ * Clearly states device storage vs AI transmission without false encryption claims.
+ */
 @Composable
 fun PrivacyDialog(
     onDismiss: () -> Unit
@@ -59,7 +62,7 @@ fun PrivacyDialog(
                 }
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Aura Privacy & Security Protocol",
+                    text = "Aura Privacy & Data Architecture",
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -77,7 +80,7 @@ fun PrivacyDialog(
                         .padding(12.dp)
                 ) {
                     Text(
-                        text = "🔒 Client-Side Encrypted & Confidential",
+                        text = "Private Local Storage • User-Owned Data",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = AuraPrivacyGreen
@@ -87,22 +90,29 @@ fun PrivacyDialog(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 PrivacyPoint(
-                    title = "Single Continuous Lifelong Thread",
-                    desc = "Your conversations are treated as one sacred, uninterrupted journey. Past nuances and emotions are recalled only to support you."
+                    title = "Stored Locally on Your Device",
+                    desc = "Your chat history and saved memories reside in this device's private application sandbox database."
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 PrivacyPoint(
-                    title = "Non-Judgmental Sanctuary",
-                    desc = "Whatever mistakes you share or feelings you vent, Aura will never judge, lecture, or betray your vulnerability."
+                    title = "AI Network Transmission",
+                    desc = "When sending a message, recent conversation context and approved memories are sent securely over HTTPS to the AI backend to generate empathetic replies."
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 PrivacyPoint(
-                    title = "Zero External Cloud Leaks",
-                    desc = "Chat history and payment screenshots remain strictly within your local personal device sandbox."
+                    title = "User-Approved Memory System",
+                    desc = "AI-suggested memory candidates require your approval before being retained as personal context. You can edit, disable, or delete them anytime."
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                PrivacyPoint(
+                    title = "Honest Payment Handling",
+                    desc = "Uploaded payment screenshots undergo optical character recognition (OCR). Visible transaction details are transcribed; actual payment verification is reconciled via banking gateways."
                 )
             }
         },
@@ -112,7 +122,7 @@ fun PrivacyDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = AuraPrimary),
                 modifier = Modifier.testTag("privacy_dialog_confirm_button")
             ) {
-                Text("I Feel Safe")
+                Text("Understood")
             }
         },
         containerColor = MaterialTheme.colorScheme.surface,

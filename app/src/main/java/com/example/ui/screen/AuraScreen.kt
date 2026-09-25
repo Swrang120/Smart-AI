@@ -1,13 +1,9 @@
 package com.example.ui.screen
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.Image
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,17 +17,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.ReceiptLong
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -41,29 +33,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.R
 import com.example.ui.components.AuraTopBar
 import com.example.ui.components.ChatBubble
 import com.example.ui.components.ChatInputBar
 import com.example.ui.components.MemorySheet
-import com.example.ui.components.PaymentVerificationCard
 import com.example.ui.components.PrivacyDialog
+import com.example.ui.components.SettingsDialog
 import com.example.ui.components.VideoLinkDialog
-import com.example.ui.theme.AuraAccentAmber
 import com.example.ui.theme.AuraPrimary
-import com.example.ui.theme.AuraPrivacyGreen
-import com.example.ui.theme.AuraSecondary
-import com.example.ui.theme.AuraSubtext
+import com.example.ui.viewmodel.AuraUiState
 import com.example.ui.viewmodel.AuraViewModel
 
 @Composable
@@ -72,217 +55,200 @@ fun AuraScreen(
     modifier: Modifier = Modifier
 ) {
     val messages by viewModel.messages.collectAsStateWithLifecycle()
-    val insights by viewModel.insights.collectAsStateWithLifecycle()
+    val approvedInsights by viewModel.approvedInsights.collectAsStateWithLifecycle()
+    val pendingCandidates by viewModel.pendingCandidates.collectAsStateWithLifecycle()
     val paymentVerifications by viewModel.paymentVerifications.collectAsStateWithLifecycle()
-    val isAnalyzing by viewModel.isAnalyzing.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
     val inputText by viewModel.inputText.collectAsStateWithLifecycle()
     val selectedBitmap by viewModel.selectedImageBitmap.collectAsStateWithLifecycle()
     val selectedVideoLink by viewModel.selectedVideoLink.collectAsStateWithLifecycle()
     val isPaymentMode by viewModel.isPaymentMode.collectAsStateWithLifecycle()
+    val isMemoryEnabled by viewModel.isMemoryEnabled.collectAsStateWithLifecycle()
+
     val showMemorySheet by viewModel.showMemorySheet.collectAsStateWithLifecycle()
     val showVideoDialog by viewModel.showVideoDialog.collectAsStateWithLifecycle()
     val showPrivacyDialog by viewModel.showPrivacyDialog.collectAsStateWithLifecycle()
+    val showSettingsDialog by viewModel.showSettingsDialog.collectAsStateWithLifecycle()
 
     val listState = rememberLazyListState()
 
-    // Auto-scroll when messages change or while analyzing
-    LaunchedEffect(messages.size, isAnalyzing) {
+    // Auto-scroll to the latest message whenever messages update
+    LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) {
             listState.animateScrollToItem(messages.size - 1)
         }
     }
 
     Scaffold(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag("aura_screen"),
         topBar = {
             AuraTopBar(
                 onOpenMemorySheet = { viewModel.toggleMemorySheet(true) },
                 onOpenPrivacyDialog = { viewModel.togglePrivacyDialog(true) },
-                onClearChat = { viewModel.clearAllHistory() }
+                onOpenSettingsDialog = { viewModel.toggleSettingsDialog(true) }
             )
         },
         bottomBar = {
             ChatInputBar(
                 inputText = inputText,
-                onInputTextChanged = { viewModel.onInputTextChanged(it) },
-                onSendMessage = { viewModel.sendCurrentMessage() },
-                onQuickPrompt = { viewModel.sendQuickPrompt(it) },
-                isAnalyzing = isAnalyzing,
+                onInputTextChanged = viewModel::onInputTextChanged,
+                onSendMessage = viewModel::sendCurrentMessage,
+                onQuickPrompt = viewModel::sendQuickPrompt,
+                isAnalyzing = uiState is AuraUiState.Sending,
                 selectedBitmap = selectedBitmap,
                 selectedVideoLink = selectedVideoLink,
                 isPaymentMode = isPaymentMode,
-                onClearMedia = { viewModel.clearSelectedMedia() },
-                onImageSelected = { uri, isPayment -> viewModel.handleImageUriSelected(uri, isPayment) },
+                onClearMedia = viewModel::clearSelectedMedia,
+                onImageSelected = viewModel::handleImageUriSelected,
                 onOpenVideoDialog = { viewModel.toggleVideoDialog(true) },
-                onTogglePaymentMode = { viewModel.togglePaymentMode() }
+                onTogglePaymentMode = viewModel::togglePaymentMode
             )
         },
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("aura_screen")
+    ) { paddingValues ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(paddingValues)
+                .background(MaterialTheme.colorScheme.background)
         ) {
-            if (messages.isEmpty()) {
-                // Welcoming Empty State
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Error banner if any
+                AnimatedVisibility(
+                    visible = uiState is AuraUiState.Error,
+                    enter = slideInVertically(),
+                    exit = slideOutVertically()
                 ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.aura_avatar),
-                        contentDescription = "Aura",
-                        contentScale = ContentScale.Crop,
+                    val errorMessage = (uiState as? AuraUiState.Error)?.message ?: ""
+                    Box(
                         modifier = Modifier
-                            .size(100.dp)
-                            .clip(CircleShape)
-                            .border(2.dp, AuraPrimary, CircleShape)
-                    )
-                    Spacer(modifier = Modifier.height(18.dp))
-                    Text(
-                        text = "I am Aura",
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = "Your Empathetic Companion & Non-Judgmental Mentor",
-                        fontSize = 13.5.sp,
-                        color = AuraPrimary,
-                        textAlign = TextAlign.Center
-                    )
-                    Spacer(modifier = Modifier.height(14.dp))
-                    Text(
-                        text = "24/7 Emotional Support • Continuous Lifelong Thread\nClient-Side Encrypted • Safe Personal Sanctuary",
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp,
-                        color = AuraSubtext,
-                        textAlign = TextAlign.Center
-                    )
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(MaterialTheme.colorScheme.errorContainer)
+                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(
+                                Icons.Default.WarningAmber,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = errorMessage,
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = viewModel::dismissError,
+                                modifier = Modifier.size(24.dp)
+                            ) {
+                                Icon(
+                                    Icons.Default.Close,
+                                    contentDescription = "Dismiss",
+                                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
                 }
-            } else {
+
+                // Chat Messages LazyColumn
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(vertical = 8.dp)
+                        .fillMaxWidth()
+                        .weight(1f)
                         .testTag("chat_messages_list")
                 ) {
-                    // Continuous lifelong thread notice
-                    item {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp, vertical = 8.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                                    .padding(horizontal = 10.dp, vertical = 4.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Lock,
-                                    contentDescription = null,
-                                    tint = AuraPrivacyGreen,
-                                    modifier = Modifier.size(12.dp)
-                                )
-                                Spacer(modifier = Modifier.width(5.dp))
-                                Text(
-                                    text = "Continuous Single Conversation Thread • Client-Side Encrypted",
-                                    fontSize = 10.5.sp,
-                                    color = AuraSubtext
-                                )
-                            }
-                        }
+                    items(
+                        items = messages,
+                        key = { it.id }
+                    ) { message ->
+                        ChatBubble(
+                            message = message,
+                            onRetry = { msgId -> viewModel.retryFailedMessage(msgId) }
+                        )
                     }
 
-                    items(messages, key = { it.id }) { message ->
-                        ChatBubble(message = message)
-                    }
-
-                    // Analyzing Indicator Bubble
-                    if (isAnalyzing) {
-                        item {
+                    // Loading indicator if Aura is reflecting
+                    if (uiState is AuraUiState.Sending) {
+                        item(key = "aura_reflecting_indicator") {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                                    .padding(horizontal = 20.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Image(
-                                    painter = painterResource(id = R.drawable.aura_avatar),
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .clip(CircleShape)
-                                        .border(1.dp, AuraPrimary, CircleShape)
+                                CircularProgressIndicator(
+                                    strokeWidth = 2.dp,
+                                    color = AuraPrimary,
+                                    modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
-                                Box(
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(14.dp))
-                                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(14.dp),
-                                            strokeWidth = 1.8.dp,
-                                            color = AuraPrimary
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = "Aura is reflecting deeply on your feelings...",
-                                            fontSize = 12.sp,
-                                            color = AuraPrimary
-                                        )
-                                    }
-                                }
+                                Text(
+                                    text = "Aura is listening and reflecting...",
+                                    fontSize = 12.5.sp,
+                                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+                                    color = AuraPrimary
+                                )
                             }
                         }
                     }
 
                     item {
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
                     }
                 }
             }
         }
     }
 
-    // Lifelong Memory & Insights Bottom Sheet
+    // Memory Sheet
     if (showMemorySheet) {
         MemorySheet(
-            insights = insights,
+            approvedInsights = approvedInsights,
+            pendingCandidates = pendingCandidates,
             payments = paymentVerifications,
+            onApproveMemory = viewModel::approveMemory,
+            onDeleteMemory = viewModel::deleteMemory,
             onDismiss = { viewModel.toggleMemorySheet(false) }
         )
     }
 
-    // Video Link Sharing Dialog
+    // Video Link Discussion Dialog
     if (showVideoDialog) {
         VideoLinkDialog(
             onDismiss = { viewModel.toggleVideoDialog(false) },
-            onSubmitLink = { link ->
-                viewModel.setVideoLink(link)
-            }
+            onSubmitLink = viewModel::setVideoLink
         )
     }
 
-    // Privacy Protocol Dialog
+    // Privacy Dialog
     if (showPrivacyDialog) {
         PrivacyDialog(
             onDismiss = { viewModel.togglePrivacyDialog(false) }
+        )
+    }
+
+    // Settings & Data Dialog
+    if (showSettingsDialog) {
+        SettingsDialog(
+            isMemoryEnabled = isMemoryEnabled,
+            onToggleMemoryEnabled = viewModel::setMemorySystemEnabled,
+            onClearHistory = viewModel::clearAllHistory,
+            onClearMemories = viewModel::clearAllMemories,
+            onResetAllData = viewModel::resetAllData,
+            onDismiss = { viewModel.toggleSettingsDialog(false) }
         )
     }
 }

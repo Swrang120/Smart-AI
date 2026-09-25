@@ -2,22 +2,30 @@ package com.example.ui.viewmodel
 
 import android.app.Application
 import android.graphics.Bitmap
-import android.graphics.ImageDecoder
 import android.net.Uri
-import android.os.Build
-import android.provider.MediaStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.local.AuraDatabase
 import com.example.data.model.ChatMessage
 import com.example.data.model.UserMemoryInsight
+import com.example.data.network.AiBackendConfig
 import com.example.data.repository.AuraRepository
+import com.example.data.util.ImageUtils
+import com.example.data.util.SafeLogger
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+sealed class AuraUiState {
+    object Idle : AuraUiState()
+    object Sending : AuraUiState()
+    data class Error(val message: String) : AuraUiState()
+}
 
 class AuraViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -30,17 +38,26 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
     val insights: StateFlow<List<UserMemoryInsight>> = repository.allInsights
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    val approvedInsights: StateFlow<List<UserMemoryInsight>> = repository.approvedInsights
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val pendingCandidates: StateFlow<List<UserMemoryInsight>> = repository.pendingCandidates
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
     val paymentVerifications: StateFlow<List<ChatMessage>> = repository.paymentVerifications
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _isAnalyzing = MutableStateFlow(false)
-    val isAnalyzing: StateFlow<Boolean> = _isAnalyzing.asStateFlow()
+    private val _uiState = MutableStateFlow<AuraUiState>(AuraUiState.Idle)
+    val uiState: StateFlow<AuraUiState> = _uiState.asStateFlow()
 
     private val _inputText = MutableStateFlow("")
     val inputText: StateFlow<String> = _inputText.asStateFlow()
 
     private val _selectedImageBitmap = MutableStateFlow<Bitmap?>(null)
     val selectedImageBitmap: StateFlow<Bitmap?> = _selectedImageBitmap.asStateFlow()
+
+    private var selectedImageBytes: ByteArray? = null
+    private var selectedImageMime: String? = null
 
     private val _selectedImageUri = MutableStateFlow<String?>(null)
     val selectedImageUri: StateFlow<String?> = _selectedImageUri.asStateFlow()
@@ -51,6 +68,9 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
     private val _isPaymentMode = MutableStateFlow(false)
     val isPaymentMode: StateFlow<Boolean> = _isPaymentMode.asStateFlow()
 
+    private val _isMemoryEnabled = MutableStateFlow(true)
+    val isMemoryEnabled: StateFlow<Boolean> = _isMemoryEnabled.asStateFlow()
+
     private val _showMemorySheet = MutableStateFlow(false)
     val showMemorySheet: StateFlow<Boolean> = _showMemorySheet.asStateFlow()
 
@@ -59,6 +79,11 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _showPrivacyDialog = MutableStateFlow(false)
     val showPrivacyDialog: StateFlow<Boolean> = _showPrivacyDialog.asStateFlow()
+
+    private val _showSettingsDialog = MutableStateFlow(false)
+    val showSettingsDialog: StateFlow<Boolean> = _showSettingsDialog.asStateFlow()
+
+    private var isSubmitting = false
 
     init {
         viewModelScope.launch {
@@ -86,13 +111,24 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
         _showPrivacyDialog.value = show
     }
 
+    fun toggleSettingsDialog(show: Boolean) {
+        _showSettingsDialog.value = show
+    }
+
+    fun setMemorySystemEnabled(enabled: Boolean) {
+        _isMemoryEnabled.value = enabled
+        repository.isMemorySystemEnabled = enabled
+    }
+
     fun setVideoLink(link: String) {
-        _selectedVideoLink.value = link.ifBlank { null }
+        _selectedVideoLink.value = link.trim().ifBlank { null }
         _showVideoDialog.value = false
     }
 
     fun clearSelectedMedia() {
         _selectedImageBitmap.value = null
+        selectedImageBytes = null
+        selectedImageMime = null
         _selectedImageUri.value = null
         _selectedVideoLink.value = null
         _isPaymentMode.value = false
@@ -101,91 +137,108 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
     fun handleImageUriSelected(uri: Uri?, isPayment: Boolean = false) {
         if (uri == null) return
         val context = getApplication<Application>()
-        try {
-            val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                val source = ImageDecoder.createSource(context.contentResolver, uri)
-                ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
-                    decoder.isMutableRequired = true
+
+        viewModelScope.launch(Dispatchers.IO) {
+            val result = ImageUtils.processImageUri(context, uri)
+            result.onSuccess { processed ->
+                withContext(Dispatchers.Main) {
+                    _selectedImageBitmap.value = processed.previewBitmap
+                    selectedImageBytes = processed.bytes
+                    selectedImageMime = processed.mimeType
+                    _selectedImageUri.value = uri.toString()
+                    if (isPayment) {
+                        _isPaymentMode.value = true
+                    }
                 }
-            } else {
-                @Suppress("DEPRECATION")
-                MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+            }.onFailure { error ->
+                SafeLogger.w("Failed to process selected image", error)
+                withContext(Dispatchers.Main) {
+                    _uiState.value = AuraUiState.Error("Unable to process the selected image. Please try another image.")
+                }
             }
-            // Scale bitmap down if very large to prevent memory overhead
-            val scaledBitmap = scaleBitmapIfNeeded(bitmap, 1024)
-            _selectedImageBitmap.value = scaledBitmap
-            _selectedImageUri.value = uri.toString()
-            if (isPayment) {
-                _isPaymentMode.value = true
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
-    }
-
-    private fun scaleBitmapIfNeeded(bitmap: Bitmap, maxDim: Int): Bitmap {
-        val width = bitmap.width
-        val height = bitmap.height
-        if (width <= maxDim && height <= maxDim) return bitmap
-
-        val ratio = width.toFloat() / height.toFloat()
-        val newWidth: Int
-        val newHeight: Int
-        if (width > height) {
-            newWidth = maxDim
-            newHeight = (maxDim / ratio).toInt()
-        } else {
-            newHeight = maxDim
-            newWidth = (maxDim * ratio).toInt()
-        }
-        return Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true)
     }
 
     fun sendCurrentMessage() {
+        if (isSubmitting) return
+
         val text = _inputText.value.trim()
-        val bitmap = _selectedImageBitmap.value
+        val imageBytes = selectedImageBytes
+        val imageMime = selectedImageMime
         val imageUri = _selectedImageUri.value
         val video = _selectedVideoLink.value
         val isPayment = _isPaymentMode.value
 
-        if (text.isBlank() && bitmap == null && video.isNullOrBlank()) {
+        if (text.isBlank() && imageBytes == null && video.isNullOrBlank()) {
             return
         }
 
         val promptText = if (text.isNotBlank()) text else {
             when {
-                isPayment -> "Here is my bank payment screenshot for subscription verification."
-                video != null -> "Here is a video clip I was watching. What do you reflect on this?"
-                else -> "Here is a photo I wanted to share with you."
+                isPayment -> "Here is a bank payment screenshot for OCR extraction and submission."
+                video != null -> "Here is a media link I would like to discuss: $video"
+                else -> "Here is a photo I would like to reflect on."
             }
         }
 
         val mediaType = when {
             isPayment -> "payment"
-            bitmap != null -> "image"
+            imageBytes != null -> "image"
             video != null -> "video"
             else -> null
         }
 
+        // Reset inputs and mark sending
         _inputText.value = ""
         clearSelectedMedia()
-        _isAnalyzing.value = true
+        isSubmitting = true
+        _uiState.value = AuraUiState.Sending
 
         viewModelScope.launch {
-            try {
-                repository.sendMessage(
-                    userText = promptText,
-                    mediaUri = imageUri,
-                    mediaType = mediaType,
-                    videoLink = video,
-                    isPaymentHint = isPayment,
-                    imageBitmap = bitmap
-                )
-            } catch (e: Exception) {
-                e.printStackTrace()
-            } finally {
-                _isAnalyzing.value = false
+            val result = repository.sendMessage(
+                userText = promptText,
+                mediaUri = imageUri,
+                mediaType = mediaType,
+                videoLink = video,
+                isPaymentHint = isPayment,
+                imageBytes = imageBytes,
+                imageMimeType = imageMime
+            )
+
+            result.onSuccess {
+                _uiState.value = AuraUiState.Idle
+            }.onFailure { error ->
+                _uiState.value = AuraUiState.Error(error.message ?: "Unable to connect to Aura right now.")
             }
+            isSubmitting = false
+        }
+    }
+
+    fun retryFailedMessage(messageId: Long) {
+        if (isSubmitting) return
+        isSubmitting = true
+        _uiState.value = AuraUiState.Sending
+
+        viewModelScope.launch {
+            val result = repository.retryMessage(messageId)
+            result.onSuccess {
+                _uiState.value = AuraUiState.Idle
+            }.onFailure { error ->
+                _uiState.value = AuraUiState.Error(error.message ?: "Retry failed. Please check connection.")
+            }
+            isSubmitting = false
+        }
+    }
+
+    fun approveMemory(insightId: Long) {
+        viewModelScope.launch {
+            repository.approveMemoryCandidate(insightId)
+        }
+    }
+
+    fun deleteMemory(insightId: Long) {
+        viewModelScope.launch {
+            repository.deleteMemory(insightId)
         }
     }
 
@@ -198,5 +251,25 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.clearHistory()
         }
+    }
+
+    fun clearAllMemories() {
+        viewModelScope.launch {
+            repository.clearAllMemories()
+        }
+    }
+
+    fun resetAllData() {
+        viewModelScope.launch {
+            repository.resetAllLocalData()
+        }
+    }
+
+    fun dismissError() {
+        _uiState.value = AuraUiState.Idle
+    }
+
+    fun updateBackendUrl(url: String?) {
+        AiBackendConfig.customBackendUrl = url?.ifBlank { null }
     }
 }
