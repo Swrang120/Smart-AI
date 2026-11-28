@@ -28,6 +28,7 @@
 [hidden]{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-card{max-width:none}.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.navlinks{width:100%}.navlinks button{flex:1}.hero h1{letter-spacing:-1.5px}.section-head{align-items:start;flex-direction:column}}
 </style>
+<meta name="application-name" content="Smart AI Learning Hub">
 </head>
 <body>
 <header class="top"><div class="wrap nav">
@@ -35,7 +36,7 @@
  <nav class="navlinks" aria-label="Main navigation"><button class="active" data-view="chat">AI Chat</button><button data-view="explore">Explore</button><button data-view="teach">Teach Smart AI</button></nav>
 </div></header>
 <div class="wrap">
-<section class="hero" id="heroSection">
+<section class="hero" id="heroSection" hidden>
  <div><div class="eyebrow">A community-powered learning space</div><h1>Learn something.<br><span style="color:var(--cyan)">Share something.</span></h1>
  <p>Explore useful knowledge shared by the community. Have a clear explanation, a local-language lesson, or a helpful fact? Submit it so it can be reviewed and added to the public learning library.</p>
  <div class="actions"><button class="primary" id="heroExplore">Explore knowledge</button><button class="secondary" id="heroTeach">Contribute a lesson</button></div></div>
@@ -53,7 +54,7 @@
  </div>
  <div id="chatStatus" class="status" role="status" aria-live="polite"></div>
 </section>
-<section id="exploreView">
+<section id="exploreView" hidden>
  <div class="section-head"><div><h2>Community knowledge</h2><p>Browse reviewed learning notes shared by visitors.</p></div><span class="badge" id="countBadge">Loading library…</span></div>
  <div class="toolbar"><input id="searchBox" type="search" placeholder="Search lessons, words or explanations…" aria-label="Search community knowledge"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>General</option><option>Technology</option><option>Education</option><option>Language</option><option>Science</option><option>Culture</option><option>Health &amp; Safety</option><option>Other</option></select></div>
  <div class="grid" id="knowledgeGrid"><div class="empty">Loading approved knowledge…</div></div>
