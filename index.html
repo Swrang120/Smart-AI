@@ -1,15 +1,159 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta http-equiv="refresh" content="0; url=/Smart-AI/docs/">
-  <link rel="canonical" href="https://swrang120.github.io/Smart-AI/docs/">
-  <title>Smart AI — Learning Hub</title>
-  <script>location.replace('/Smart-AI/docs/');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Learn together with Smart AI. Explore community knowledge and contribute useful, reviewed learning notes.">
+<meta property="og:title" content="Smart AI — Learn Together">
+<meta property="og:description" content="Explore community knowledge and help build a useful learning library.">
+<meta property="og:type" content="website">
+<title>Smart AI — Learn Together</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263b54;--text:#f2f6fc;--muted:#a9b8ca;--blue:#6ca8ff;--cyan:#76e0d0;--good:#8ee0b2;--danger:#ffb0a9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#173252 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}.top{border-bottom:1px solid #ffffff14;background:#07111fdd;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.4px}.mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#78b5ff,#7ae0d1);color:#07111f;font-weight:900}.navlinks{display:flex;gap:8px}.navlinks button,.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 14px;border-radius:11px}.navlinks button.active,.tab.active{background:#1c3551;border-color:#315477;color:white}.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-2.4px;margin:14px 0}.hero p{color:var(--muted);max-width:640px;font-size:17px}.hero-card,.panel,.knowledge-card{background:linear-gradient(150deg,#14263b,#0d1a2b);border:1px solid var(--line);border-radius:20px}.hero-card{padding:24px}.stat{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff12;color:var(--muted)}.stat strong{color:var(--text)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.primary,.secondary{border:0;border-radius:12px;padding:12px 18px;font-weight:750}.primary{background:linear-gradient(110deg,#7ab7ff,#80e2d0);color:#07111f}.secondary{background:#1b3048;border:1px solid #36516f;color:var(--text)}main{padding:22px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:22px 0}.section-head h2{margin:0;font-size:26px}.section-head p{margin:5px 0 0;color:var(--muted)}.tabs{display:flex;gap:8px;margin:18px 0}.panel{padding:22px}.toolbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin-bottom:18px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}.field label{font-weight:700;font-size:14px}.field input,.field textarea,.field select,.toolbar input,.toolbar select{width:100%;border:1px solid #344c67;border-radius:11px;background:#091626;color:var(--text);padding:12px 13px;outline:none}.field textarea{min-height:150px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus,.toolbar input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6ca8ff20}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.knowledge-card{padding:19px}.badge{display:inline-flex;padding:4px 9px;border-radius:30px;background:#1b3b50;color:#a9e9df;font-size:11px;font-weight:800}.knowledge-card h3{margin:12px 0 7px;font-size:18px}.knowledge-card p{color:#c2cede;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:15px}.notice{border:1px solid #36516f;background:#10243a;color:#c6d6e8;padding:13px 15px;border-radius:12px;font-size:13px;margin:14px 0}.notice strong{color:white}.status{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}.status.ok{display:block;background:#123326;color:#a9f0c7}.status.err{display:block;background:#3b2024;color:#ffd0cc}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed #36516f;border-radius:15px;grid-column:1/-1}.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:13px;margin:12px 0 18px}.check input{margin-top:4px;min-width:18px;min-height:18px}footer{border-top:1px solid #ffffff14;color:var(--muted);padding:25px 0 40px;font-size:13px}.small{font-size:12px;color:var(--muted)}
+.chat-shell{display:flex;flex-direction:column;height:min(68vh,720px);min-height:430px;background:#091626;border:1px solid #2b425d;border-radius:18px;overflow:hidden}
+.chat-head{padding:14px 17px;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chat-scroll{padding:18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:13px}
+.bubble{max-width:min(86%,760px);padding:12px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.user{align-self:flex-end;background:#214b70;color:#fff;border-bottom-right-radius:5px}
+.bubble.ai{align-self:flex-start;background:#172b41;border:1px solid #304760;color:#eef5ff;border-bottom-left-radius:5px}
+.bubble .who{display:block;font-size:11px;font-weight:800;opacity:.72;margin-bottom:4px}
+.chat-compose{display:flex;gap:9px;padding:13px;border-top:1px solid #ffffff18;background:#0c1a2b}
+.chat-compose textarea{flex:1;min-height:48px;max-height:130px;resize:vertical;border:1px solid #344c67;border-radius:12px;background:#071321;color:var(--text);padding:12px;outline:none}
+.chat-compose button{align-self:flex-end;min-height:48px}
+.chat-hint{padding:0 14px 12px;background:#0c1a2b}
+.typing{color:var(--muted);font-size:13px;padding:0 18px 12px}
+@media(max-width:520px){.chat-shell{height:68vh;min-height:400px}.bubble{max-width:94%}.chat-compose{padding:9px}.chat-compose button{padding:10px 13px}}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-card{max-width:none}.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.navlinks{width:100%}.navlinks button{flex:1}.hero h1{letter-spacing:-1.5px}.section-head{align-items:start;flex-direction:column}}
+</style>
 </head>
-<body style="margin:0;background:#07111f;color:#f2f6fc;font:16px system-ui;display:grid;min-height:100vh;place-items:center">
-  <p>Opening Smart AI… <a style="color:#76e0d0" href="/Smart-AI/docs/">Tap here if you are not redirected.</a></p>
-</body>
-</html>
+<body>
+<header class="top"><div class="wrap nav">
+ <div class="brand"><span class="mark">S</span><span>Smart AI <span class="small">LEARNING HUB</span></span></div>
+ <nav class="navlinks" aria-label="Main navigation"><button class="active" data-view="chat">AI Chat</button><button data-view="explore">Explore</button><button data-view="teach">Teach Smart AI</button></nav>
+</div></header>
+<div class="wrap">
+<section class="hero" id="heroSection" hidden>
+ <div><div class="eyebrow">A community-powered learning space</div><h1>Learn something.<br><span style="color:var(--cyan)">Share something.</span></h1>
+ <p>Explore useful knowledge shared by the community. Have a clear explanation, a local-language lesson, or a helpful fact? Submit it so it can be reviewed and added to the public learning library.</p>
+ <div class="actions"><button class="primary" id="heroExplore">Explore knowledge</button><button class="secondary" id="heroTeach">Contribute a lesson</button></div></div>
+ <aside class="hero-card"><div class="eyebrow">How community learning works</div><div class="stat"><span>1. Share</span><strong>Submit a lesson</strong></div><div class="stat"><span>2. Review</span><strong>Safety & quality check</strong></div><div class="stat"><span>3. Learn</span><strong>Approved notes go public</strong></div><p class="small">Community contributions are reviewed before publication. They do not automatically retrain the underlying AI model.</p></aside>
+</section>
+<main>
+<section id="chatView">
+ <div class="section-head"><div><h2>Talk with Smart AI</h2><p>Ask questions, explore ideas, or teach Smart AI something new.</p></div><span class="badge">AI learning chat</span></div>
+ <div class="chat-shell">
+  <div class="chat-head"><div><strong>Smart AI Assistant</strong><div class="small">Ask anything · Learn together</div></div><button class="secondary" id="clearChat" type="button">New chat</button></div>
+  <div class="chat-scroll" id="chatMessages" aria-live="polite"></div>
+  <div class="typing" id="chatTyping" hidden>Smart AI is thinking…</div>
+  <form class="chat-compose" id="chatForm"><textarea id="chatInput" maxlength="3000" required placeholder="Message Smart AI… (Enter to send, Shift + Enter for a new line)" aria-label="Message Smart AI"></textarea><button class="primary" id="sendChat" type="submit">Send</button></form>
+  <div class="small chat-hint">Chat history stays in this browser. To add knowledge to the shared library, submit it through Teach Smart AI for review.</div>
+ </div>
+ <div id="chatStatus" class="status" role="status" aria-live="polite"></div>
+</section>
+<section id="exploreView" hidden>
+ <div class="section-head"><div><h2>Community knowledge</h2><p>Browse reviewed learning notes shared by visitors.</p></div><span class="badge" id="countBadge">Loading library…</span></div>
+ <div class="toolbar"><input id="searchBox" type="search" placeholder="Search lessons, words or explanations…" aria-label="Search community knowledge"><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>General</option><option>Technology</option><option>Education</option><option>Language</option><option>Science</option><option>Culture</option><option>Health &amp; Safety</option><option>Other</option></select></div>
+ <div class="grid" id="knowledgeGrid"><div class="empty">Loading approved knowledge…</div></div>
+ <div class="notice"><strong>Want to improve a lesson?</strong> Submit a clearer explanation from the Teach Smart AI tab. New submissions stay private until reviewed.</div>
+</section>
+<section id="teachView" hidden>
+ <div class="section-head"><div><h2>Teach Smart AI</h2><p>Share knowledge that could help someone understand something better.</p></div></div>
+ <div class="panel">
+  <div class="notice"><strong>Important:</strong> Your lesson is submitted for review. Only approved lessons appear publicly. Do not include passwords, phone numbers, addresses, private conversations, or other personal information.</div>
+  <form id="teachForm">
+   <div class="field"><label for="lessonTitle">Lesson title</label><input id="lessonTitle" maxlength="120" minlength="5" required placeholder="Example: How photosynthesis works"></div>
+   <div class="field"><label for="lessonContent">Explain it clearly</label><textarea id="lessonContent" minlength="20" maxlength="3000" required placeholder="Write a helpful explanation in your own words. Add examples where useful…"></textarea><span class="small" id="charCount">0 / 3000</span></div>
+   <div class="toolbar"><div class="field"><label for="lessonCategory">Category</label><select id="lessonCategory"><option>General</option><option>Technology</option><option>Education</option><option>Language</option><option>Science</option><option>Culture</option><option>Health &amp; Safety</option><option>Other</option></select></div><div class="field"><label for="lessonLanguage">Language</label><select id="lessonLanguage"><option value="en">English</option><option value="hi">Hindi</option><option value="brx">Bodo</option></select></div></div>
+   <div class="field"><label for="contributor">Display name (optional)</label><input id="contributor" maxlength="60" placeholder="How should we credit you?"></div>
+   <label class="check"><input id="consent" type="checkbox" required><span>I wrote or have permission to share this content. It contains no private or sensitive personal information. I understand it will be reviewed before public display.</span></label>
+   <button class="primary" id="submitButton" type="submit">Submit lesson for review</button><div id="formStatus" class="status" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+</main>
+</div>
+<footer><div class="wrap">© <span id="year"></span> Smart AI · Community Learning Hub <span style="float:right">Built for learning together</span><p class="small">The public library contains community-submitted notes, not professional advice. Please verify important information with reliable sources.</p></div></footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://ngqkptrfgoscbykuxrbw.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_syhLX8OzGsnSTX4wxc9DdA_sELQsJRE';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+let lessons=[];
+$('year').textContent=new Date().getFullYear();
+function setView(view){
+ $('heroSection').hidden=true;
+ $('chatView').hidden=view!=='chat';$('exploreView').hidden=view!=='explore';$('teachView').hidden=view!=='teach';
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('heroExplore').addEventListener('click',()=>setView('explore'));
+$('heroTeach').addEventListener('click',()=>setView('teach'));
+function render(){
+ const q=$('searchBox').value.trim().toLocaleLowerCase();const cat=$('categoryFilter').value;
+ const rows=lessons.filter(x=>(!cat||x.category===cat)&&(!q||(x.title+' '+x.content+' '+x.category).toLocaleLowerCase().includes(q)));
+ $('countBadge').textContent=lessons.length+' reviewed '+(lessons.length===1?'lesson':'lessons');
+ const grid=$('knowledgeGrid');grid.replaceChildren();
+ if(!rows.length){const e=document.createElement('div');e.className='empty';e.textContent=lessons.length?'No matching lessons. Try another search.':'No lessons have been approved yet. Be the first to contribute!';grid.append(e);return;}
+ for(const item of rows){const card=document.createElement('article');card.className='knowledge-card';
+ const badge=document.createElement('span');badge.className='badge';badge.textContent=item.category+' · '+({en:'English',hi:'Hindi',brx:'Bodo'}[item.language]||item.language);
+ const title=document.createElement('h3');title.textContent=item.title;
+ const body=document.createElement('p');body.textContent=item.content;
+ const meta=document.createElement('div');meta.className='meta';meta.textContent='Shared by '+(item.contributor_name||'Community member')+' · '+new Date(item.created_at).toLocaleDateString();
+ card.append(badge,title,body,meta);grid.append(card);}
+}
+async function loadLessons(){
+ const {data,error}=await supabase.from('smart_ai_knowledge').select('id,title,content,category,language,contributor_name,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(100);
+ if(error){$('knowledgeGrid').innerHTML='<div class="empty">The learning library is temporarily unavailable. Please try again later.</div>';$('countBadge').textContent='Library unavailable';return;}
+ lessons=data||[];render();
+}
+$('searchBox').addEventListener('input',render);$('categoryFilter').addEventListener('change',render);
+$('lessonContent').addEventListener('input',()=>{$('charCount').textContent=$('lessonContent').value.length+' / 3000';});
+$('teachForm').addEventListener('submit',async event=>{
+ event.preventDefault();const button=$('submitButton'),status=$('formStatus');
+ const payload={title:$('lessonTitle').value.trim(),content:$('lessonContent').value.trim(),category:$('lessonCategory').value,language:$('lessonLanguage').value,contributor_name:$('contributor').value.trim()||null,status:'pending'};
+ if(payload.title.length<5||payload.content.length<20){status.className='status err';status.textContent='Please add a longer title and explanation.';return;}
+ button.disabled=true;button.textContent='Submitting…';status.className='status';status.textContent='';
+ try{
+  const {error}=await supabase.from('smart_ai_knowledge').insert(payload);
+  if(error)throw error;
+  status.className='status ok';status.textContent='Thank you! Your lesson was submitted and is waiting for review. It will appear in the public library only after approval.';
+  $('teachForm').reset();$('charCount').textContent='0 / 3000';
+ }catch(err){status.className='status err';status.textContent='Could not submit right now. Please check your connection and try again.';console.error('Knowledge submission failed:',err.message);}
+ finally{button.disabled=false;button.textContent='Submit lesson for review';}
+});
+
+const CHAT_ENDPOINT='https://ngqkptrfgoscbykuxrbw.supabase.co/functions/v1/smart-ai-chat';
+const CHAT_KEY='sb_publishable_syhLX8OzGsnSTX4wxc9DdA_sELQsJRE';
+const CHAT_STORE='smart_ai_learning_chat_v1';
+let chatHistory=[];
+try{const saved=JSON.parse(localStorage.getItem(CHAT_STORE)||'[]');if(Array.isArray(saved))chatHistory=saved.filter(m=>['user','model'].includes(m.role)&&typeof m.text==='string').slice(-16);}catch{}
+function saveChat(){try{localStorage.setItem(CHAT_STORE,JSON.stringify(chatHistory.slice(-16)));}catch{}}
+function drawChat(){
+ const box=$('chatMessages');box.replaceChildren();
+ if(!chatHistory.length){const welcome=document.createElement('div');welcome.className='bubble ai';const who=document.createElement('span');who.className='who';who.textContent='SMART AI';const p=document.createElement('span');p.textContent='Hello! I am Smart AI. Ask me anything, or teach me something you know. I may also ask follow-up questions so we can learn together.';welcome.append(who,p);box.append(welcome);}
+ for(const m of chatHistory){const bubble=document.createElement('div');bubble.className='bubble '+(m.role==='user'?'user':'ai');const who=document.createElement('span');who.className='who';who.textContent=m.role==='user'?'YOU':'SMART AI';const p=document.createElement('span');p.textContent=m.text;bubble.append(who,p);box.append(bubble);}
+ box.scrollTop=box.scrollHeight;
+}
+drawChat();
+$('clearChat').addEventListener('click',()=>{chatHistory=[];saveChat();drawChat();$('chatStatus').className='status';});
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit();}});
+$('chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();const input=$('chatInput'),button=$('sendChat'),status=$('chatStatus');const text=input.value.trim();if(!text)return;
+ chatHistory.push({role:'user',text});chatHistory=chatHistory.slice(-16);saveChat();drawChat();input.value='';button.disabled=true;button.textContent='…';$('chatTyping').hidden=false;status.className='status';status.textContent='';
+ try{
+  const response=await fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':CHAT_KEY},body:JSON.stringify({messages:chatHistory})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Smart AI could not reply.');
+  chatHistory.push({role:'model',text:data.reply});chatHistory=chatHistory.slice(-16);saveChat();drawChat();
+ }catch(err){status.className='status err';status.textContent=err.message||'Connection error. Please try again.';}
+ finally{$('chatTyping').hidden=true;button.disabled=false;button.textContent='Send';input.focus();}
+});
+
+setView('chat');
+loadLessons();
+</script>
+</body></html>
