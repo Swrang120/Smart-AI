@@ -35,7 +35,7 @@
  <nav class="navlinks" aria-label="Main navigation"><button class="active" data-view="chat">AI Chat</button><button data-view="explore">Explore</button><button data-view="teach">Teach Smart AI</button></nav>
 </div></header>
 <div class="wrap">
-<section class="hero">
+<section class="hero" id="heroSection">
  <div><div class="eyebrow">A community-powered learning space</div><h1>Learn something.<br><span style="color:var(--cyan)">Share something.</span></h1>
  <p>Explore useful knowledge shared by the community. Have a clear explanation, a local-language lesson, or a helpful fact? Submit it so it can be reviewed and added to the public learning library.</p>
  <div class="actions"><button class="primary" id="heroExplore">Explore knowledge</button><button class="secondary" id="heroTeach">Contribute a lesson</button></div></div>
@@ -85,6 +85,7 @@ const $=id=>document.getElementById(id);
 let lessons=[];
 $('year').textContent=new Date().getFullYear();
 function setView(view){
+ $('heroSection').hidden=true;
  $('chatView').hidden=view!=='chat';$('exploreView').hidden=view!=='explore';$('teachView').hidden=view!=='teach';
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
  window.scrollTo({top:0,behavior:'smooth'});
@@ -152,6 +153,7 @@ $('chatForm').addEventListener('submit',async e=>{
  finally{$('chatTyping').hidden=true;button.disabled=false;button.textContent='Send';input.focus();}
 });
 
+setView('chat');
 loadLessons();
 </script>
 </body></html>
