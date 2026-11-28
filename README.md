@@ -22,3 +22,12 @@ The database migration is in `supabase/migrations/`. The public table uses Row L
 The GitHub Actions workflow at `.github/workflows/pages.yml` publishes the `docs/` directory. In repository Settings → Pages, select **GitHub Actions** as the build and deployment source if it is not already selected.
 
 Expected project-site URL: https://swrang120.github.io/Smart-AI/
+
+
+## Interactive AI Chat
+
+The public Learning Hub includes an interactive chat interface. The Supabase Edge Function source is tracked at `supabase/functions/smart-ai-chat/index.ts` and is deployed as `smart-ai-chat`.
+
+The function calls Gemini server-side. Configure the production secret `GEMINI_API_KEY` in Supabase Dashboard → Edge Functions → Secrets. Never put the Gemini key in the website, GitHub, or a chat message. The chat keeps its recent conversation in the visitor's browser; shared learning notes still go through moderation and do not automatically train the model.
+
+The chat function currently accepts requests from the GitHub Pages site origin and applies a basic per-instance request limit. Before broad public promotion, add persistent rate limiting / abuse protection and monitor usage.
