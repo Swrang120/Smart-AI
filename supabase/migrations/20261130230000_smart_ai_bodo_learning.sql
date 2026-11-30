@@ -18,7 +18,7 @@ create policy "Bodo approved contributions are public" on public.smart_ai_bodo_c
 create policy "Users read own and approved Bodo contributions" on public.smart_ai_bodo_contributions for select to authenticated using((select auth.uid())=user_id or status='approved');
 create policy "Users submit own pending Bodo contributions" on public.smart_ai_bodo_contributions for insert to authenticated with check((select auth.uid())=user_id and status='pending' and points_awarded=0 and reviewer_id is null and reviewed_at is null);
 create policy "Only app admins review Bodo contributions" on public.smart_ai_bodo_contributions for update to authenticated using((auth.jwt()->'app_metadata'->>'role')='admin') with check((auth.jwt()->'app_metadata'->>'role')='admin' and points_awarded=case when status='approved' then 10 else 0 end);
-grant select on public.smart_ai_bodo_contributions to anon,authenticated;
+revoke select on public.smart_ai_bodo_contributions from anon,authenticated;\ngrant select(id,prompt_text,bodo_answer,dialect,script,status,created_at) on public.smart_ai_bodo_contributions to anon;\ngrant select on public.smart_ai_bodo_contributions to authenticated;
 grant insert on public.smart_ai_bodo_contributions to authenticated;
 grant update(status,points_awarded,reviewed_at,reviewer_id) on public.smart_ai_bodo_contributions to authenticated;
 create or replace function public.review_smart_ai_bodo_contribution(p_contribution_id uuid,p_decision text)
