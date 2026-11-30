@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Teach Bodo · Smart AI</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090812"><title>Teach Bodo · Smart AI</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#12243a;--line:#29415d;--text:#f2f6fc;--muted:#a9b8ca;--cyan:#76e0d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#173252,transparent 40%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}.wrap{width:min(760px,calc(100% - 28px));margin:auto}.top{padding:16px 0;border-bottom:1px solid #ffffff18}.top a{color:var(--cyan);text-decoration:none}.card{margin:28px auto;padding:22px;background:linear-gradient(150deg,#14263b,#0d1a2b);border:1px solid var(--line);border-radius:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted,.hint{color:var(--muted)}.hint{font-size:13px}.badge,.stat{padding:7px 12px;border-radius:12px;background:#091626;border:1px solid #2a415d}.badge{color:#a9e9df;font-weight:700}.prompt{margin:22px 0;padding:18px;border-left:4px solid var(--cyan);background:#091626;border-radius:12px}.label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.question{font-size:23px;font-weight:800;margin-top:6px}label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #344c67;background:#091626;color:var(--text);font:inherit}button{min-height:46px;border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:linear-gradient(110deg,#7ab7ff,#80e2d0);color:#07111f}.secondary{background:#1b3048;border:1px solid #36516f;color:var(--text)}button:disabled{opacity:.55;cursor:not-allowed}.buttons{display:flex;gap:10px;margin-top:18px}.buttons button:first-child{flex:1}.buttons button:last-child{flex:2}.auth{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.status{display:none;padding:12px;border-radius:10px;margin-top:14px;font-size:14px}.status.ok{display:block;background:#123326;color:#a9f0c7}.status.err{display:block;background:#3b2024;color:#ffd0cc}.history{margin-top:22px}.item{padding:12px 0;border-bottom:1px solid #ffffff18}.pill{font-size:12px;color:var(--cyan)}[hidden]{display:none!important}@media(max-width:520px){.card{padding:17px}.auth{grid-template-columns:1fr}.question{font-size:20px}}
 
@@ -27,6 +27,140 @@
  .mobile-tab small{font-size:11px;font-weight:700}
  .mobile-tab.active{background:#193650;border-color:#315477;color:#fff}
 }
+
+/* Premium midnight-violet design system */
+:root{
+ --bg:#090812;--panel:#141220;--panel2:#1b172b;--line:#302943;
+ --text:#f7f4ff;--muted:#b5aec8;--blue:#a78bfa;--cyan:#c4b5fd;
+ --good:#86e3bd;--danger:#ffaaa9;
+ color-scheme:dark;
+}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 78% -12%,rgba(124,92,210,.22),transparent 42%),
+  radial-gradient(ellipse at 0% 42%,rgba(82,57,140,.11),transparent 38%),
+  var(--bg);
+ color:var(--text);
+}
+.top{
+ background:rgba(9,8,18,.88)!important;
+ border-bottom:1px solid rgba(196,181,253,.13)!important;
+ box-shadow:0 8px 30px rgba(0,0,0,.16);
+ backdrop-filter:blur(22px);
+}
+.brand,.app-topbar strong{letter-spacing:-.35px}
+.mark,.sidebar-mini-mark{
+ background:linear-gradient(145deg,#c4b5fd,#8b5cf6 70%,#6d4acb)!important;
+ color:#100b1c!important;
+ box-shadow:0 5px 22px rgba(139,92,246,.28);
+}
+.app-sidebar{
+ background:linear-gradient(180deg,#100e1b,#0d0b16 78%)!important;
+ border-right:1px solid rgba(196,181,253,.13)!important;
+}
+.sidebar-section-label{color:#817895!important}
+.side-link{color:#c2bbd3!important;transition:background .18s,border-color .18s,transform .18s}
+.side-link:hover{background:#211b32!important;color:#fff!important;transform:translateX(2px)}
+.side-link.active{
+ background:linear-gradient(105deg,rgba(139,92,246,.23),rgba(139,92,246,.08))!important;
+ border-color:rgba(167,139,250,.34)!important;
+ box-shadow:inset 3px 0 #a78bfa,0 6px 20px rgba(0,0,0,.12)!important;
+ color:#fff!important;
+}
+.side-icon{background:#241d37!important;color:#c4b5fd!important}
+.menu-toggle{
+ background:#191426!important;border-color:#3b3151!important;
+ box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.menu-toggle span{background:#e9ddff!important}
+.hero{padding-top:54px}
+.eyebrow{color:#c4b5fd!important;letter-spacing:1.9px}
+.hero h1{letter-spacing:-2.7px}
+.hero h1 span{color:#c4b5fd!important}
+.hero-card,.panel,.knowledge-card,.card{
+ background:linear-gradient(145deg,rgba(27,23,43,.97),rgba(17,15,28,.98))!important;
+ border:1px solid rgba(196,181,253,.16)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.025);
+ border-radius:22px!important;
+}
+.hero-card{position:relative;overflow:hidden}
+.hero-card:before,.card:before{
+ content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(196,181,253,.42),transparent);
+}
+.stat{border-color:rgba(196,181,253,.12)!important}
+.primary{
+ background:linear-gradient(135deg,#c4b5fd,#9b7af2 58%,#8058df)!important;
+ color:#100b1c!important;border:1px solid rgba(221,208,255,.35)!important;
+ box-shadow:0 7px 22px rgba(139,92,246,.23);
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 28px rgba(139,92,246,.32)}
+.primary:disabled{filter:saturate(.5);box-shadow:none}
+.secondary,.tab{
+ background:#211b30!important;border:1px solid #3a3150!important;color:#e8e0f7!important;
+ transition:background .18s,border-color .18s;
+}
+.secondary:hover,.tab:hover{background:#2b2340!important;border-color:#66518c!important}
+.navlinks button.active,.tab.active{
+ background:rgba(139,92,246,.2)!important;border-color:rgba(167,139,250,.42)!important;color:#fff!important
+}
+.badge{
+ background:rgba(139,92,246,.14)!important;border:1px solid rgba(167,139,250,.26);
+ color:#d8caff!important;
+}
+.field input,.field textarea,.field select,.toolbar input,.toolbar select,
+input,select{
+ background:#0e0c17!important;border-color:#3a3150!important;color:var(--text)!important;
+}
+.field input:focus,.field textarea:focus,.field select:focus,.toolbar input:focus,
+.chat-compose textarea:focus,input:focus,select:focus{
+ border-color:#a78bfa!important;box-shadow:0 0 0 3px rgba(167,139,250,.16)!important;
+}
+.chat-shell{
+ background:#0e0c17!important;border:1px solid rgba(196,181,253,.19)!important;
+ border-radius:22px!important;box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.chat-head,.chat-compose{border-color:rgba(196,181,253,.14)!important;background:#151220!important}
+.chat-compose textarea{background:#0c0a14!important;border-color:#3a3150!important}
+.bubble.user{
+ background:linear-gradient(135deg,#7654c7,#5d429d)!important;
+ border:1px solid rgba(221,208,255,.16);
+}
+.bubble.ai{background:#1a1627!important;border-color:#39304d!important}
+.notice,.prompt{
+ background:rgba(139,92,246,.09)!important;border-color:rgba(167,139,250,.28)!important;
+ color:#ddd5ed!important;
+}
+.prompt{border-left-color:#a78bfa!important}
+.status.ok{background:#102b24!important;color:#a9f0d0!important}
+.status.err{background:#321b27!important;color:#ffd0d4!important}
+.empty{border-color:#493c61!important}
+.mobile-tabbar{
+ background:rgba(13,11,22,.96)!important;
+ border-top:1px solid rgba(196,181,253,.18)!important;
+ box-shadow:0 -12px 34px rgba(0,0,0,.28);
+ backdrop-filter:blur(24px)!important;
+}
+.mobile-tab{color:#a79dbb!important}
+.mobile-tab.active{
+ background:rgba(139,92,246,.19)!important;
+ border-color:rgba(167,139,250,.34)!important;color:#f5efff!important;
+}
+.mobile-tab.active>span{color:#c4b5fd}
+footer{border-color:rgba(196,181,253,.13)!important}
+a{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+@media(max-width:760px){
+ .hero{padding-top:30px}
+ .hero h1{font-size:clamp(35px,10vw,49px);letter-spacing:-1.8px}
+ .app-sidebar{box-shadow:24px 0 60px rgba(0,0,0,.55)!important}
+ .mobile-tabbar{padding-top:9px}
+ .mobile-tab{border-radius:14px}
+ .hero-card,.panel,.knowledge-card,.card{border-radius:19px!important}
+}
+
 </style></head><body>
 <header class="top"><div class="wrap row app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><strong>🤖 Smart AI <span class="hint">LEARNING HUB</span></strong><span class="hint">Teach Bodo</span></div></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
