@@ -36,7 +36,7 @@ The chat function currently accepts requests from the GitHub Pages site origin a
 
 The public Learning Hub links to `docs/teach-bodo.html`. Contributors sign in with a Supabase email magic link, submit Hindi-to-Bodo phrase pairs, choose a regional variety and script, and see their own review history. Contributions remain private to the contributor and reviewers until approved; approved phrase pairs are added to the context used by `smart-ai-chat`.
 
-The additive database migration is `supabase/migrations/20261130230000_smart_ai_bodo_learning.sql`. It creates `smart_ai_bodo_contributions` with RLS, duplicate detection, reviewer-only status changes, and server-calculated points (10 only after approval). The reviewer page is shown only to a signed-in account whose **app_metadata** contains `role: admin`; do not use editable user_metadata for this role.
+The additive database migration is `supabase/migrations/20261130170350_smart_ai_bodo_learning.sql`. It creates `smart_ai_bodo_contributions` with RLS, duplicate detection, reviewer-only status changes, and server-calculated points (10 only after approval). The follow-up index/RLS tuning migration is `supabase/migrations/20261130170439_smart_ai_bodo_performance_hardening.sql`. The reviewer page is shown only to a signed-in account whose **app_metadata** contains `role: admin`; do not use editable user_metadata for this role.
 
 ### One-time Supabase dashboard setup
 
