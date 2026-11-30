@@ -60,7 +60,7 @@
 .mobile-tabbar{display:none}
 @media(max-width:760px){
  body{padding-bottom:76px}
- .mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:#081525f5;border-top:1px solid #ffffff20;backdrop-filter:blur(18px)}
+ .mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:#081525f5;border-top:1px solid #ffffff20;backdrop-filter:blur(18px)}
  .mobile-tab{min-height:54px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9fb2c8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font:inherit}
  .mobile-tab>span{font-size:19px;line-height:1.2}
  .mobile-tab small{font-size:11px;font-weight:700}
@@ -201,12 +201,25 @@ button:focus-visible,a:focus-visible{outline:2px solid #c4b5fd;outline-offset:3p
  .hero-card,.panel,.knowledge-card,.card{border-radius:19px!important}
 }
 
+
+.wallet-chip{margin-left:auto;min-height:42px;padding:8px 13px;border:1px solid rgba(167,139,250,.38);border-radius:13px;background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(196,181,253,.08));color:#e9ddff;font-weight:800;white-space:nowrap;cursor:pointer}
+.wallet-chip:hover{background:rgba(139,92,246,.25);border-color:#a78bfa}
+.wallet-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.7fr);gap:16px}
+.wallet-balance{padding:26px;border:1px solid rgba(167,139,250,.28);border-radius:22px;background:radial-gradient(ellipse at 85% 0%,rgba(139,92,246,.26),transparent 55%),linear-gradient(145deg,#211a32,#14111f);box-shadow:0 18px 50px #0004}
+.wallet-balance .amount{font-size:clamp(38px,8vw,58px);font-weight:850;letter-spacing:-2px;margin:8px 0;color:#e8dcff}
+.wallet-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 2px;border-bottom:1px solid rgba(196,181,253,.12)}
+.wallet-row:last-child{border-bottom:0}
+.wallet-row strong{display:block}.wallet-row small{color:var(--muted)}
+.wallet-delta{font-weight:850;white-space:nowrap}.wallet-delta.positive{color:#86e3bd}.wallet-delta.negative{color:#ffaaa9}
+.wallet-auth{max-width:520px;margin-top:18px}
+@media(max-width:760px){.wallet-chip{min-height:40px;padding:7px 10px;font-size:12px;margin-left:auto;margin-right:8px}.wallet-layout{grid-template-columns:1fr}.mobile-tab small{font-size:10px}}
 </style>
 <meta name="application-name" content="Smart AI Learning Hub">
 </head>
 <body>
 <header class="top"><div class="wrap nav">
  <div class="brand"><span class="mark">S</span><span>Smart AI <span class="small">LEARNING HUB</span></span></div>
+ <button class="wallet-chip" id="walletChip" type="button" aria-label="Open coin wallet">🪙 <span id="walletChipAmount">Sign in</span></button>
  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="appSidebar"><span></span><span></span><span></span></button>
 </div></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -218,6 +231,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #c4b5fd;outline-offset:3p
   <div class="sidebar-section-label">CONTRIBUTE</div>
   <button class="side-link" data-view="teach"><span class="side-icon">＋</span><span>Teach Smart AI</span><span class="side-arrow">›</span></button>
   <a class="side-link" href="./teach-bodo.html"><span class="side-icon">अ</span><span>Teach Bodo</span><span class="side-arrow">↗</span></a>
+  <button class="side-link" type="button" data-view="wallet"><span class="side-icon">🪙</span><span>My Wallet</span><span class="side-arrow">›</span></button>
  </nav>
  <div class="sidebar-bottom"><div class="sidebar-mini-mark">S</div><div><strong>Smart AI</strong><small>Learning workspace</small></div></div>
 </aside>
@@ -226,6 +240,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #c4b5fd;outline-offset:3p
  <button class="mobile-tab" type="button" data-view="explore"><span>⌕</span><small>Explore</small></button>
  <button class="mobile-tab" type="button" data-view="teach"><span>＋</span><small>Teach</small></button>
  <a class="mobile-tab" href="./teach-bodo.html"><span>अ</span><small>Bodo</small></a>
+ <button class="mobile-tab" type="button" data-view="wallet"><span>🪙</span><small>Wallet</small></button>
 </nav>
 <div class="wrap app-content">
 <section class="hero" id="heroSection" hidden>
@@ -266,6 +281,17 @@ button:focus-visible,a:focus-visible{outline:2px solid #c4b5fd;outline-offset:3p
   </form>
  </div>
 </section>
+ <section id="walletView" hidden>
+  <div class="section-head"><div><h2>My Coin Wallet</h2><p>Your Smart AI learning credits and activity.</p></div><span class="badge">Virtual coins</span></div>
+  <div class="wallet-layout">
+   <div>
+    <div class="wallet-balance"><div class="eyebrow">AVAILABLE BALANCE</div><div class="amount">🪙 <span id="walletBalance">0</span></div><div class="small">Smart AI coins</div></div>
+    <div class="panel" style="margin-top:16px"><div class="section-head" style="margin-top:0"><div><h3 style="margin:0">Coin activity</h3><p>Latest 50 wallet transactions</p></div><button class="secondary" id="walletRefresh" type="button">Refresh</button></div><div id="walletHistory"><div class="empty">Sign in to view your wallet activity.</div></div></div>
+   </div>
+   <div class="panel"><h3 style="margin-top:0">Wallet information</h3><p class="small">Coins are virtual learning credits used inside Smart AI. They have no cash value. Your balance and history are loaded from your signed-in account.</p><div class="notice">Your wallet starts at 0. Coins will appear here when an eligible Smart AI activity awards them. Teach Bodo points are tracked separately.</div><div id="walletAccount" class="small">Not signed in</div><button id="walletSignOut" class="secondary" type="button" hidden style="margin-top:14px">Sign out</button></div>
+  </div>
+  <div id="walletAuth" class="panel wallet-auth"><h3 style="margin-top:0">Sign in to your wallet</h3><p class="small">We’ll email you a secure sign-in link. No password needed.</p><div class="field"><label for="walletEmail">Email address</label><input id="walletEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><button id="walletSendLink" class="primary" type="button">Send sign-in link</button><div id="walletAuthStatus" class="status" role="status"></div></div>
+ </section>
 </main>
 </div>
 <footer><div class="wrap">© <span id="year"></span> Smart AI · Community Learning Hub <span style="float:right">Built for learning together</span><p class="small">The public library contains community-submitted notes, not professional advice. Please verify important information with reliable sources.</p></div></footer>
@@ -282,7 +308,7 @@ $('menuToggle').addEventListener('click',()=>{const open=!document.body.classLis
 $('sidebarBackdrop').addEventListener('click',closeSidebar);
 function setView(view){
  $('heroSection').hidden=true;
- $('chatView').hidden=view!=='chat';$('exploreView').hidden=view!=='explore';$('teachView').hidden=view!=='teach';
+ $('chatView').hidden=view!=='chat';$('exploreView').hidden=view!=='explore';$('teachView').hidden=view!=='teach';$('walletView').hidden=view!=='wallet';
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
  closeSidebar();
  window.scrollTo({top:0,behavior:'smooth'});
@@ -351,9 +377,34 @@ $('chatForm').addEventListener('submit',async e=>{
  finally{$('chatTyping').hidden=true;button.disabled=false;button.textContent='Send';input.focus();}
 });
 
-const routeView=location.hash==='#explore'?'explore':location.hash==='#teach'?'teach':'chat';
+const routeView=location.hash==='#explore'?'explore':location.hash==='#teach'?'teach':location.hash==='#wallet'?'wallet':'chat';
 setView(routeView);
 window.addEventListener('hashchange',()=>{if(location.hash==='#explore')setView('explore');else if(location.hash==='#teach')setView('teach');});
 loadLessons();
+
+let walletUser=null;
+const coinNumber=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:0});
+function walletStatus(message,kind='ok'){const el=$('walletAuthStatus');el.className='status '+kind;el.textContent=message;}
+function setWalletSignedIn(user){walletUser=user||null;$('walletAuth').hidden=!!walletUser;$('walletSignOut').hidden=!walletUser;$('walletAccount').textContent=walletUser?'Signed in as '+(walletUser.email||'your account'):'Not signed in';$('walletChipAmount').textContent=walletUser?'Loading…':'Sign in';if(!walletUser){$('walletBalance').textContent='0';$('walletHistory').innerHTML='<div class="empty">Sign in to view your wallet activity.</div>';}}
+async function refreshWallet(){
+ if(!walletUser){setWalletSignedIn(null);return;}
+ $('walletChipAmount').textContent='…';
+ const [balanceResult,historyResult]=await Promise.all([
+  supabase.rpc('get_my_smart_ai_coin_balance'),
+  supabase.from('smart_ai_coin_transactions').select('id,coin_delta,reason,created_at').eq('user_id',walletUser.id).order('created_at',{ascending:false}).limit(50)
+ ]);
+ if(balanceResult.error){$('walletBalance').textContent='—';$('walletChipAmount').textContent='Unavailable';$('walletHistory').textContent='Could not load wallet balance. Please refresh.';return;}
+ const balance=Number(balanceResult.data||0);$('walletBalance').textContent=coinNumber(balance);$('walletChipAmount').textContent=coinNumber(balance)+' Coins';
+ const box=$('walletHistory');box.replaceChildren();
+ if(historyResult.error){box.textContent='Could not load transaction history.';return;}
+ if(!historyResult.data?.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No coin activity yet. Your eligible rewards will appear here.';box.append(empty);return;}
+ for(const tx of historyResult.data){const row=document.createElement('div');row.className='wallet-row';const detail=document.createElement('div');const title=document.createElement('strong');title.textContent=tx.reason;const date=document.createElement('small');date.textContent=new Date(tx.created_at).toLocaleString();detail.append(title,date);const delta=document.createElement('span');delta.className='wallet-delta '+(tx.coin_delta>0?'positive':'negative');delta.textContent=(tx.coin_delta>0?'+':'')+coinNumber(tx.coin_delta)+' 🪙';row.append(detail,delta);box.append(row);}
+}
+$('walletChip').addEventListener('click',()=>setView('wallet'));
+$('walletRefresh').addEventListener('click',refreshWallet);
+$('walletSendLink').addEventListener('click',async()=>{const email=$('walletEmail').value.trim();if(!email){walletStatus('Enter a valid email address.','err');return;}const button=$('walletSendLink');button.disabled=true;button.textContent='Sending…';try{const{error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)throw error;walletStatus('Sign-in link sent. Open the email on this device to continue.');}catch(error){walletStatus(error.message||'Could not send sign-in link.','err');}finally{button.disabled=false;button.textContent='Send sign-in link';}});
+$('walletSignOut').addEventListener('click',async()=>{const{error}=await supabase.auth.signOut();if(error)walletStatus('Could not sign out. Please try again.','err');});
+const{data:{session:walletSession}}=await supabase.auth.getSession();setWalletSignedIn(walletSession?.user||null);await refreshWallet();
+supabase.auth.onAuthStateChange((_event,session)=>{setWalletSignedIn(session?.user||null);void refreshWallet();});
 </script>
 </body></html>
