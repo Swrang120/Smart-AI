@@ -9,7 +9,7 @@
 .app-sidebar{position:fixed;z-index:25;left:0;top:70px;bottom:0;width:258px;padding:25px 15px 16px;background:#091727;border-right:1px solid #ffffff16;display:flex;flex-direction:column}
 .sidebar-section-label{padding:10px 12px 8px;color:#8296ad;font-size:10px;font-weight:850;letter-spacing:1.5px}
 .side-nav{display:flex;flex-direction:column;gap:6px}
-.side-link{width:100%;min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#b7c6d8;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;font:600 14px/1.3 inherit}
+.side-link{width:100%;min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#b7c6d8;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3}
 .side-link:hover{background:#142a40;color:white}.side-link.active{background:linear-gradient(100deg,#1b3d5c,#163247);border-color:#315477;color:white;box-shadow:inset 3px 0 #78dccc}
 .side-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#1b3048;color:#8de0d4;font-size:16px;font-weight:800}.side-arrow{margin-left:auto;color:#7e94ab;font-size:18px}
 .sidebar-bottom{margin-top:auto;padding:14px 10px;border-top:1px solid #ffffff16;display:flex;align-items:center;gap:11px}.sidebar-mini-mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#78b5ff,#7ae0d1);color:#07111f;font-weight:900}.sidebar-bottom strong,.sidebar-bottom small{display:block}.sidebar-bottom small{font-size:11px;color:var(--muted)}
@@ -17,6 +17,16 @@
 .sidebar-backdrop{display:none}
 @media(max-width:760px){.top,.app-topbar{height:62px;min-height:62px}.app-topbar{padding:0}.menu-toggle{display:flex}.app-sidebar{top:62px;width:min(290px,84vw);transform:translateX(-105%);transition:transform .24s ease;box-shadow:20px 0 50px #0005}body.sidebar-open .app-sidebar{transform:translateX(0)}.sidebar-backdrop{position:fixed;inset:62px 0 0;background:#020711a8;z-index:24}body.sidebar-open .sidebar-backdrop{display:block}.app-content{width:calc(100% - 28px);margin:0 auto}.card{margin:18px auto}}
 
+
+.mobile-tabbar{display:none}
+@media(max-width:760px){
+ body{padding-bottom:78px}
+ .mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:#081525f5;border-top:1px solid #ffffff20;backdrop-filter:blur(18px)}
+ .mobile-tab{min-height:54px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9fb2c8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font:inherit}
+ .mobile-tab>span{font-size:19px;line-height:1.2}
+ .mobile-tab small{font-size:11px;font-weight:700}
+ .mobile-tab.active{background:#193650;border-color:#315477;color:#fff}
+}
 </style></head><body>
 <header class="top"><div class="wrap row app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><strong>🤖 Smart AI <span class="hint">LEARNING HUB</span></strong><span class="hint">Teach Bodo</span></div></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -28,6 +38,12 @@
  <a class="side-link active" href="./teach-bodo.html"><span class="side-icon">अ</span><span>Teach Bodo</span><span class="side-arrow">›</span></a>
  </nav><div class="sidebar-bottom"><div class="sidebar-mini-mark">S</div><div><strong>Smart AI</strong><small>Learning workspace</small></div></div>
 </aside>
+<nav class="mobile-tabbar" aria-label="Main navigation">
+ <a class="mobile-tab" href="./index.html"><span>✦</span><small>Chat</small></a>
+ <a class="mobile-tab" href="./index.html#explore"><span>⌕</span><small>Explore</small></a>
+ <a class="mobile-tab" href="./index.html#teach"><span>＋</span><small>Teach</small></a>
+ <a class="mobile-tab active" href="./teach-bodo.html" aria-current="page"><span>अ</span><small>Bodo</small></a>
+</nav>
 <main class="wrap app-content"><section class="card">
 <div class="row"><div><h1 style="margin:0">Teach Smart AI Bodo</h1><p class="muted">Contribute translations to a reviewed Bodo language library.</p></div><span class="badge">Community learning</span></div>
 <p class="hint">Sign in with an email magic link to submit and track contributions. Answers stay pending until approved. Approved entries become reference knowledge for Smart AI; this does not retrain the underlying model.</p>
