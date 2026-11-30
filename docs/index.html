@@ -379,7 +379,7 @@ $('chatForm').addEventListener('submit',async e=>{
 
 const routeView=location.hash==='#explore'?'explore':location.hash==='#teach'?'teach':location.hash==='#wallet'?'wallet':'chat';
 setView(routeView);
-window.addEventListener('hashchange',()=>{if(location.hash==='#explore')setView('explore');else if(location.hash==='#teach')setView('teach');});
+window.addEventListener('hashchange',()=>{if(location.hash==='#explore')setView('explore');else if(location.hash==='#teach')setView('teach');else if(location.hash==='#wallet')setView('wallet');else setView('chat');});
 loadLessons();
 
 let walletUser=null;
@@ -405,6 +405,6 @@ $('walletRefresh').addEventListener('click',refreshWallet);
 $('walletSendLink').addEventListener('click',async()=>{const email=$('walletEmail').value.trim();if(!email){walletStatus('Enter a valid email address.','err');return;}const button=$('walletSendLink');button.disabled=true;button.textContent='Sending…';try{const{error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)throw error;walletStatus('Sign-in link sent. Open the email on this device to continue.');}catch(error){walletStatus(error.message||'Could not send sign-in link.','err');}finally{button.disabled=false;button.textContent='Send sign-in link';}});
 $('walletSignOut').addEventListener('click',async()=>{const{error}=await supabase.auth.signOut();if(error)walletStatus('Could not sign out. Please try again.','err');});
 const{data:{session:walletSession}}=await supabase.auth.getSession();setWalletSignedIn(walletSession?.user||null);await refreshWallet();
-supabase.auth.onAuthStateChange((_event,session)=>{setWalletSignedIn(session?.user||null);void refreshWallet();});
+supabase.auth.onAuthStateChange((_event,session)=>{setWalletSignedIn(session?.user||null);setTimeout(()=>void refreshWallet(),0);});
 </script>
 </body></html>
