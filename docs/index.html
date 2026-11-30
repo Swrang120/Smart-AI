@@ -56,6 +56,17 @@
  .hero{padding-top:25px}
 }
 
+
+.mobile-tabbar{display:none}
+@media(max-width:760px){
+ body{padding-bottom:76px}
+ .mobile-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));background:#081525f5;border-top:1px solid #ffffff20;backdrop-filter:blur(18px)}
+ .mobile-tab{min-height:54px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9fb2c8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font:inherit}
+ .mobile-tab>span{font-size:19px;line-height:1.2}
+ .mobile-tab small{font-size:11px;font-weight:700}
+ .mobile-tab.active{background:#193650;border-color:#315477;color:#fff}
+ footer{padding-bottom:22px}
+}
 </style>
 <meta name="application-name" content="Smart AI Learning Hub">
 </head>
@@ -76,6 +87,12 @@
  </nav>
  <div class="sidebar-bottom"><div class="sidebar-mini-mark">S</div><div><strong>Smart AI</strong><small>Learning workspace</small></div></div>
 </aside>
+<nav class="mobile-tabbar" aria-label="Main navigation">
+ <button class="mobile-tab active" type="button" data-view="chat"><span>✦</span><small>Chat</small></button>
+ <button class="mobile-tab" type="button" data-view="explore"><span>⌕</span><small>Explore</small></button>
+ <button class="mobile-tab" type="button" data-view="teach"><span>＋</span><small>Teach</small></button>
+ <a class="mobile-tab" href="./teach-bodo.html"><span>अ</span><small>Bodo</small></a>
+</nav>
 <div class="wrap app-content">
 <section class="hero" id="heroSection" hidden>
  <div><div class="eyebrow">A community-powered learning space</div><h1>Learn something.<br><span style="color:var(--cyan)">Share something.</span></h1>
