@@ -1,9 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Teach Bodo · Smart AI</title>
 <style>
 :root{color-scheme:dark;--bg:#07111f;--panel:#12243a;--line:#29415d;--text:#f2f6fc;--muted:#a9b8ca;--cyan:#76e0d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#173252,transparent 40%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}.wrap{width:min(760px,calc(100% - 28px));margin:auto}.top{padding:16px 0;border-bottom:1px solid #ffffff18}.top a{color:var(--cyan);text-decoration:none}.card{margin:28px auto;padding:22px;background:linear-gradient(150deg,#14263b,#0d1a2b);border:1px solid var(--line);border-radius:20px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted,.hint{color:var(--muted)}.hint{font-size:13px}.badge,.stat{padding:7px 12px;border-radius:12px;background:#091626;border:1px solid #2a415d}.badge{color:#a9e9df;font-weight:700}.prompt{margin:22px 0;padding:18px;border-left:4px solid var(--cyan);background:#091626;border-radius:12px}.label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}.question{font-size:23px;font-weight:800;margin-top:6px}label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #344c67;background:#091626;color:var(--text);font:inherit}button{min-height:46px;border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:linear-gradient(110deg,#7ab7ff,#80e2d0);color:#07111f}.secondary{background:#1b3048;border:1px solid #36516f;color:var(--text)}button:disabled{opacity:.55;cursor:not-allowed}.buttons{display:flex;gap:10px;margin-top:18px}.buttons button:first-child{flex:1}.buttons button:last-child{flex:2}.auth{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.status{display:none;padding:12px;border-radius:10px;margin-top:14px;font-size:14px}.status.ok{display:block;background:#123326;color:#a9f0c7}.status.err{display:block;background:#3b2024;color:#ffd0cc}.history{margin-top:22px}.item{padding:12px 0;border-bottom:1px solid #ffffff18}.pill{font-size:12px;color:var(--cyan)}[hidden]{display:none!important}@media(max-width:520px){.card{padding:17px}.auth{grid-template-columns:1fr}.question{font-size:20px}}
+
+.top{height:70px;position:sticky;top:0;z-index:30;background:#07111fdd;backdrop-filter:blur(16px)}
+.app-topbar{height:70px;justify-content:flex-start}.app-topbar strong{margin-left:12px}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#10243a;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-toggle span{display:block;width:18px;height:2px;background:var(--text);border-radius:4px}
+.app-sidebar{position:fixed;z-index:25;left:0;top:70px;bottom:0;width:258px;padding:25px 15px 16px;background:#091727;border-right:1px solid #ffffff16;display:flex;flex-direction:column}
+.sidebar-section-label{padding:10px 12px 8px;color:#8296ad;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.side-link{width:100%;min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#b7c6d8;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;font:600 14px/1.3 inherit}
+.side-link:hover{background:#142a40;color:white}.side-link.active{background:linear-gradient(100deg,#1b3d5c,#163247);border-color:#315477;color:white;box-shadow:inset 3px 0 #78dccc}
+.side-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#1b3048;color:#8de0d4;font-size:16px;font-weight:800}.side-arrow{margin-left:auto;color:#7e94ab;font-size:18px}
+.sidebar-bottom{margin-top:auto;padding:14px 10px;border-top:1px solid #ffffff16;display:flex;align-items:center;gap:11px}.sidebar-mini-mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#78b5ff,#7ae0d1);color:#07111f;font-weight:900}.sidebar-bottom strong,.sidebar-bottom small{display:block}.sidebar-bottom small{font-size:11px;color:var(--muted)}
+.app-content{width:min(760px,calc(100% - 300px));margin-left:calc(258px + max(21px,(100vw - 760px - 258px)/2));margin-right:20px}
+.sidebar-backdrop{display:none}
+@media(max-width:760px){.top,.app-topbar{height:62px;min-height:62px}.app-topbar{padding:0}.menu-toggle{display:flex}.app-sidebar{top:62px;width:min(290px,84vw);transform:translateX(-105%);transition:transform .24s ease;box-shadow:20px 0 50px #0005}body.sidebar-open .app-sidebar{transform:translateX(0)}.sidebar-backdrop{position:fixed;inset:62px 0 0;background:#020711a8;z-index:24}body.sidebar-open .sidebar-backdrop{display:block}.app-content{width:calc(100% - 28px);margin:0 auto}.card{margin:18px auto}}
+
 </style></head><body>
-<header class="top"><div class="wrap row"><strong>🤖 Smart AI · Teach Bodo</strong><a href="./index.html">← Back to Learning Hub</a></div></header>
-<main class="wrap"><section class="card">
+<header class="top"><div class="wrap row app-topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><strong>🤖 Smart AI <span class="hint">LEARNING HUB</span></strong><span class="hint">Teach Bodo</span></div></header>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<aside class="app-sidebar" id="appSidebar" aria-label="App sidebar">
+ <div class="sidebar-section-label">WORKSPACE</div><nav class="side-nav">
+ <a class="side-link" href="./index.html"><span class="side-icon">✦</span><span>AI Chat</span><span class="side-arrow">↗</span></a>
+ <a class="side-link" href="./index.html#explore"><span class="side-icon">⌕</span><span>Explore Knowledge</span><span class="side-arrow">↗</span></a>
+ <a class="side-link" href="./index.html#teach"><span class="side-icon">＋</span><span>Teach Smart AI</span><span class="side-arrow">↗</span></a>
+ <a class="side-link active" href="./teach-bodo.html"><span class="side-icon">अ</span><span>Teach Bodo</span><span class="side-arrow">›</span></a>
+ </nav><div class="sidebar-bottom"><div class="sidebar-mini-mark">S</div><div><strong>Smart AI</strong><small>Learning workspace</small></div></div>
+</aside>
+<main class="wrap app-content"><section class="card">
 <div class="row"><div><h1 style="margin:0">Teach Smart AI Bodo</h1><p class="muted">Contribute translations to a reviewed Bodo language library.</p></div><span class="badge">Community learning</span></div>
 <p class="hint">Sign in with an email magic link to submit and track contributions. Answers stay pending until approved. Approved entries become reference knowledge for Smart AI; this does not retrain the underlying model.</p>
 <section id="authBox"><label for="email">Email address</label><div class="auth"><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><button id="sendLink" class="primary" type="button">Send sign-in link</button></div><div id="authStatus" class="status" role="status"></div></section>
@@ -22,7 +47,11 @@
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2.49.8';
 const supabase=createClient('https://ngqkptrfgoscbykuxrbw.supabase.co','sb_publishable_syhLX8OzGsnSTX4wxc9DdA_sELQsJRE');
-const $=id=>document.getElementById(id),prompts=['आप कैसे हैं?','आज मौसम बहुत अच्छा है।','सुप्रभात।','आपका नाम क्या है?','कल स्कूल की छुट्टी है।','धन्यवाद।','पानी पी लीजिए।'];
+const $=id=>document.getElementById(id);
+$('menuToggle').addEventListener('click',()=>{const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+$('sidebarBackdrop').addEventListener('click',()=>{document.body.classList.remove('sidebar-open');$('menuToggle').setAttribute('aria-expanded','false')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('sidebar-open');$('menuToggle').setAttribute('aria-expanded','false')}});
+const prompts=['आप कैसे हैं?','आज मौसम बहुत अच्छा है।','सुप्रभात।','आपका नाम क्या है?','कल स्कूल की छुट्टी है।','धन्यवाद।','पानी पी लीजिए।'];
 let index=0,session=null;
 function msg(id,text,kind='ok'){const el=$(id);el.className='status '+kind;el.textContent=text}
 function nextQuestion(){$('question').textContent=prompts[index%prompts.length];$('answer').value='';$('submitStatus').className='status'}
