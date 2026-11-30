@@ -27,15 +27,56 @@
 @media(max-width:520px){.chat-shell{height:68vh;min-height:400px}.bubble{max-width:94%}.chat-compose{padding:9px}.chat-compose button{padding:10px 13px}}
 [hidden]{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-card{max-width:none}.grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}.navlinks{width:100%}.navlinks button{flex:1}.hero h1{letter-spacing:-1.5px}.section-head{align-items:start;flex-direction:column}}
+
+/* App-like responsive shell */
+.top{height:70px;position:sticky;top:0;z-index:30}
+.nav{height:70px;justify-content:flex-start}
+.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#10243a;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-toggle span{display:block;width:18px;height:2px;background:var(--text);border-radius:4px}
+.app-sidebar{position:fixed;z-index:25;left:0;top:70px;bottom:0;width:258px;padding:25px 15px 16px;background:#091727;border-right:1px solid #ffffff16;display:flex;flex-direction:column}
+.sidebar-section-label{padding:10px 12px 8px;color:#8296ad;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.side-link{width:100%;min-height:48px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#b7c6d8;display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;font:600 14px/1.3 inherit;cursor:pointer}
+.side-link:hover{background:#142a40;color:white}
+.side-link.active{background:linear-gradient(100deg,#1b3d5c,#163247);border-color:#315477;color:white;box-shadow:inset 3px 0 #78dccc}
+.side-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#1b3048;color:#8de0d4;font-size:16px;font-weight:800}
+.side-arrow{margin-left:auto;color:#7e94ab;font-size:18px}
+.sidebar-bottom{margin-top:auto;padding:14px 10px;border-top:1px solid #ffffff16;display:flex;align-items:center;gap:11px}
+.sidebar-mini-mark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#78b5ff,#7ae0d1);color:#07111f;font-weight:900}
+.sidebar-bottom strong,.sidebar-bottom small{display:block}.sidebar-bottom small{font-size:11px;color:var(--muted)}
+.app-content{width:min(1100px,calc(100% - 300px));margin-left:calc(258px + max(21px,(100vw - 1100px - 258px)/2));margin-right:20px}
+.sidebar-backdrop{display:none}
+@media(max-width:760px){
+ .top,.nav{height:62px;min-height:62px}.nav{padding:0;justify-content:flex-start}.menu-toggle{display:flex;margin-left:auto}
+ .app-sidebar{top:62px;width:min(290px,84vw);transform:translateX(-105%);transition:transform .24s ease;box-shadow:20px 0 50px #0005}
+ body.sidebar-open .app-sidebar{transform:translateX(0)}
+ .sidebar-backdrop{position:fixed;inset:62px 0 0;background:#020711a8;z-index:24}
+ body.sidebar-open .sidebar-backdrop{display:block}
+ .app-content{width:calc(100% - 28px);margin:0 auto}
+ .hero{padding-top:25px}
+}
+
 </style>
 <meta name="application-name" content="Smart AI Learning Hub">
 </head>
 <body>
 <header class="top"><div class="wrap nav">
  <div class="brand"><span class="mark">S</span><span>Smart AI <span class="small">LEARNING HUB</span></span></div>
- <nav class="navlinks" aria-label="Main navigation"><button class="active" data-view="chat">AI Chat</button><button data-view="explore">Explore</button><button data-view="teach">Teach Smart AI</button><a href="./teach-bodo.html" style="text-decoration:none;padding:10px 14px;border-radius:11px;background:#1b3048;color:#f2f6fc">Teach Bodo</a></nav>
+ <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="appSidebar"><span></span><span></span><span></span></button>
 </div></header>
-<div class="wrap">
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<aside class="app-sidebar" id="appSidebar" aria-label="App sidebar">
+ <div class="sidebar-section-label">WORKSPACE</div>
+ <nav class="side-nav">
+  <button class="side-link active" data-view="chat"><span class="side-icon">✦</span><span>AI Chat</span><span class="side-arrow">›</span></button>
+  <button class="side-link" data-view="explore"><span class="side-icon">⌕</span><span>Explore Knowledge</span><span class="side-arrow">›</span></button>
+  <div class="sidebar-section-label">CONTRIBUTE</div>
+  <button class="side-link" data-view="teach"><span class="side-icon">＋</span><span>Teach Smart AI</span><span class="side-arrow">›</span></button>
+  <a class="side-link" href="./teach-bodo.html"><span class="side-icon">अ</span><span>Teach Bodo</span><span class="side-arrow">↗</span></a>
+ </nav>
+ <div class="sidebar-bottom"><div class="sidebar-mini-mark">S</div><div><strong>Smart AI</strong><small>Learning workspace</small></div></div>
+</aside>
+<div class="wrap app-content">
 <section class="hero" id="heroSection" hidden>
  <div><div class="eyebrow">A community-powered learning space</div><h1>Learn something.<br><span style="color:var(--cyan)">Share something.</span></h1>
  <p>Explore useful knowledge shared by the community. Have a clear explanation, a local-language lesson, or a helpful fact? Submit it so it can be reviewed and added to the public learning library.</p>
@@ -85,13 +126,18 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let lessons=[];
 $('year').textContent=new Date().getFullYear();
+function closeSidebar(){document.body.classList.remove('sidebar-open');$('menuToggle').setAttribute('aria-expanded','false');$('menuToggle').setAttribute('aria-label','Open navigation');}
+$('menuToggle').addEventListener('click',()=>{const open=!document.body.classList.contains('sidebar-open');document.body.classList.toggle('sidebar-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+$('sidebarBackdrop').addEventListener('click',closeSidebar);
 function setView(view){
  $('heroSection').hidden=true;
  $('chatView').hidden=view!=='chat';$('exploreView').hidden=view!=='explore';$('teachView').hidden=view!=='teach';
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ closeSidebar();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();});
 $('heroExplore').addEventListener('click',()=>setView('explore'));
 $('heroTeach').addEventListener('click',()=>setView('teach'));
 function render(){
