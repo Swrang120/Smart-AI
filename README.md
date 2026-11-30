@@ -31,3 +31,17 @@ The public Learning Hub includes an interactive chat interface. The Supabase Edg
 The function calls Gemini server-side. Configure the production secret `GEMINI_API_KEY` in Supabase Dashboard → Edge Functions → Secrets. Never put the Gemini key in the website, GitHub, or a chat message. The chat keeps its recent conversation in the visitor's browser; shared learning notes still go through moderation and do not automatically train the model.
 
 The chat function currently accepts requests from the GitHub Pages site origin and applies a basic per-instance request limit. Before broad public promotion, add persistent rate limiting / abuse protection and monitor usage.
+
+## Teach Bodo learning module
+
+The public Learning Hub links to `docs/teach-bodo.html`. Contributors sign in with a Supabase email magic link, submit Hindi-to-Bodo phrase pairs, choose a regional variety and script, and see their own review history. Contributions remain private to the contributor and reviewers until approved; approved phrase pairs are added to the context used by `smart-ai-chat`.
+
+The additive database migration is `supabase/migrations/20261130230000_smart_ai_bodo_learning.sql`. It creates `smart_ai_bodo_contributions` with RLS, duplicate detection, reviewer-only status changes, and server-calculated points (10 only after approval). The reviewer page is shown only to a signed-in account whose **app_metadata** contains `role: admin`; do not use editable user_metadata for this role.
+
+### One-time Supabase dashboard setup
+
+1. In Authentication → URL Configuration, add this exact Redirect URL: `https://swrang120.github.io/Smart-AI/teach-bodo.html`.
+2. After confirming the intended reviewer account, set its trusted **app_metadata** role to `admin` using the Supabase Dashboard user-management controls. Do not set this in user-editable metadata. The reviewer must sign out and sign in again to refresh the JWT.
+3. The reviewer opens Teach Bodo, approves or rejects pending entries, and the database awards 10 points only on approval.
+
+Voice dictation uses the browser's Hindi speech-recognition engine when available; it is not a Bodo speech-recognition model. Users must check the transcription before submitting. Approved community phrase pairs are reference context for the chat, not automatic model fine-tuning.
