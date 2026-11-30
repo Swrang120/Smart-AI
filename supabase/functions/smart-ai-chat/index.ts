@@ -34,7 +34,9 @@ Deno.serve(async (req: Request) => {
     });
     if (clean[clean.length - 1].role !== "user") return json({ error: "The latest message must be from the user." }, 400);
     let knowledge = "";
-    let bodoKnowledge = "";\n    const bodoResponse = await fetch(`${PROJECT_URL}/rest/v1/smart_ai_bodo_contributions?select=prompt_text,bodo_answer,dialect,script&status=eq.approved&order=created_at.desc&limit=20`, { headers: { apikey: PUBLIC_KEY, Authorization: `Bearer ${PUBLIC_KEY}` } });\n    if (bodoResponse.ok) { const rows = await bodoResponse.json(); bodoKnowledge = rows.map((x: any) => `[Bodo/${x.dialect}/${x.script}] Hindi: ${x.prompt_text} | Bodo: ${x.bodo_answer}`).join("\n"); }
+    let bodoKnowledge = "";
+    const bodoResponse = await fetch(`${PROJECT_URL}/rest/v1/smart_ai_bodo_contributions?select=prompt_text,bodo_answer,dialect,script&status=eq.approved&order=created_at.desc&limit=20`, { headers: { apikey: PUBLIC_KEY, Authorization: `Bearer ${PUBLIC_KEY}` } });
+    if (bodoResponse.ok) { const rows = await bodoResponse.json(); bodoKnowledge = rows.map((x: any) => `[Bodo/${x.dialect}/${x.script}] Hindi: ${x.prompt_text} | Bodo: ${x.bodo_answer}`).join("\n"); }
     const q = await fetch(`${PROJECT_URL}/rest/v1/smart_ai_knowledge?select=title,content,category,language&status=eq.approved&order=created_at.desc&limit=8`, {
       headers: { apikey: PUBLIC_KEY, Authorization: `Bearer ${PUBLIC_KEY}` },
     });
